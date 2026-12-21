@@ -1,0 +1,34 @@
+{
+  "schema": "traction-events.v1",
+  "updated_at": "2026-12-21T14:28:24.264Z",
+  "owner": "operator (Bimo or assigned worker) updates only after verifying the cited evidence file",
+  "update_command": "npm run dashboard:update (or npm run dashboard for full rebuild)",
+  "excluded_dids": {
+    "controlled": "did:t3n:aa707872b96791270e4fbf24aa7f7445a9dcebd1",
+    "tenant": "did:t3n:761ddd841b74b45e4d44cb31bf470e813b604f77"
+  },
+  "events": [
+    {
+      "action_id": "e2e-initial-match",
+      "type": "verified_match",
+      "actor_did": "did:t3n:761ddd841b74b45e4d44cb31bf470e813b604f77",
+      "counterparty_did": "did:t3n:aa707872b96791270e4fbf24aa7f7445a9dcebd1",
+      "outcome": "accepted",
+      "recorded_at": "2026-12-21T14:28:24.264Z",
+      "evidence_ref": "evidence/ui-e2e-final.json",
+      "evidence_detail": "initial:match_check_reciprocal_match; match_id 761ddd841b74b45e4d44cb31bf470e813b604f77:aa707872b96791270e4fbf24aa7f7445a9dcebd1",
+      "synthetic_test_only": false
+    },
+    {
+      "action_id": "e2e-completed-attestation",
+      "type": "completed_attestation",
+      "actor_did": "did:t3n:761ddd841b74b45e4d44cb31bf470e813b604f77",
+      "counterparty_did": "did:t3n:aa707872b96791270e4fbf24aa7f7445a9dcebd1",
+      "outcome": "accepted",
+      "recorded_at": "2026-12-21T14:28:24.264Z",
+      "evidence_ref": "evidence/ui-e2e-final.json",
+      "evidence_detail": "flow:attest_b_completes / final:attest_b_completes; both parties attested",
+      "synthetic_test_only": false
+    }
+  ]
+}

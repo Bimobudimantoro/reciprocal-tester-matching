@@ -1,0 +1,114 @@
+{
+  "stamp_start": "2026-12-21T19:51:00.914Z",
+  "base_url": "http://127.0.0.1:18824",
+  "checks": {
+    "static.no_eval": true,
+    "static.no_document_write": true,
+    "static.no_outerHTML": true,
+    "static.no_insertAdjacentHTML": true,
+    "static.no_inline_style_sinks": true,
+    "static.innerHTML_sink_count_expected": true,
+    "static.no_unescaped_html_interpolation": true,
+    "dynamic.dashboard_xss_escaped": true,
+    "dynamic.tester_list_xss_escaped": true,
+    "dynamic.check_result_xss_escaped": true,
+    "dynamic.matches_xss_escaped": true,
+    "dynamic.error_paths_scrub_key": true,
+    "dynamic.error_paths_redacted_marker": true,
+    "dynamic.error_paths_no_xss": true,
+    "dynamic.canary_connect_friendly_auth_error": true,
+    "dynamic.canary_not_in_dom_url_storage_events": true,
+    "dynamic.canary_not_in_network_payload_or_url": true,
+    "dynamic.canary_not_in_console_or_page_errors": true,
+    "dynamic.canary_error_no_xss_executed": true,
+    "dynamic.canary_values_not_in_evidence_scope": true,
+    "dynamic.canary_not_in_server_logs": true,
+    "all_ok": true
+  },
+  "measurements": {
+    "static_innerHTML_sinks": 13,
+    "static.innerHTML_sink_count_expected": "count=13",
+    "html_interpolation_count": 62,
+    "static_unsafe_html_expressions": [],
+    "static.no_unescaped_html_interpolation": "[]",
+    "dynamic.dashboard_xss_escaped": {
+      "bad_elements": 0,
+      "inline_handler_attrs": 0,
+      "fired": 0,
+      "text_has_payload": true,
+      "dash_nums": 4
+    },
+    "dynamic.tester_list_xss_escaped": {
+      "testers_literal": true,
+      "testers_safe": true,
+      "tester_buttons": 3,
+      "tester_data_safe": false
+    },
+    "dynamic.check_result_xss_escaped": {
+      "match": {
+        "bad": 0,
+        "attrs": 0,
+        "fired": 0,
+        "literal": true
+      },
+      "cooldown": {
+        "bad": 0,
+        "attrs": 0,
+        "fired": 0,
+        "literal": true
+      },
+      "error": {
+        "bad": 0,
+        "attrs": 0,
+        "fired": 0,
+        "literal": true
+      },
+      "nonmatch": {
+        "bad": 0,
+        "attrs": 0,
+        "fired": 0,
+        "literal": false
+      },
+      "loading": {
+        "bad": 0,
+        "attrs": 0,
+        "fired": 0,
+        "literal": false
+      }
+    },
+    "dynamic.matches_xss_escaped": {
+      "bad": 0,
+      "attrs": 0,
+      "fired": 0,
+      "cards": 2,
+      "literal": true,
+      "invalid_ts": true
+    },
+    "dynamic.error_paths_scrub_key": {
+      "global": "match_check rejected: Error: status=500: sdk failure [redacted] prefix=[redacted] suffix=[redacted] length [redacted] sha256 [redacted] <img src=x onerror=\"window.__xss=(window.__x",
+      "check": "MATCH_CHECK / ERRORError: status=500: sdk failure [redacted] prefix=[redacted] suffix=[redacted] length [redacted] sha256 [redacted] <img src=x onerror=\"window.__xss=(window.__xss|",
+      "plain": "Error: status=500: sdk failure [redacted] prefix=[redacted] suffix=[redacted] length [redacted] sha256 [redacted] <img src=x onerror=\"window.__xss=(window.__xss||0)+1\">"
+    },
+    "dynamic.error_paths_no_xss": {
+      "bad": 0,
+      "fired": 0
+    },
+    "dynamic.canary_connect_friendly_auth_error": "Authentication rejected by T3N testnet. The key format is valid but it was rejected (unregistered, expired, or unauthorized). Check that you",
+    "dynamic.canary_not_in_network_payload_or_url": {
+      "t3n_requests": 1
+    },
+    "dynamic.canary_not_in_console_or_page_errors": {
+      "console": 3,
+      "pageerrors": 0
+    },
+    "dynamic.canary_not_in_server_logs": {
+      "log_length": 0
+    }
+  },
+  "console_errors": [],
+  "fatal": null,
+  "server_health": "ok",
+  "canary_values_stored_in_evidence": false,
+  "stamp_end": "2026-12-21T19:51:01.850Z",
+  "ok": true
+}

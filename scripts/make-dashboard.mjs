@@ -1,9 +1,12 @@
 // Build honest public aggregate dashboard + cost evidence from measured runs.
 // External traction counts are numeric 0. Controlled DID is separate and excluded.
 import { readFile, writeFile, mkdir } from "fs/promises";
+import { computeTraction } from "./traction-ledger.mjs";
 
 const read = async (p) => JSON.parse(await readFile(p, "utf8"));
 const ev = await read("evidence/ui-e2e-final.json");
+const ledger = await read("evidence/traction-events.json");
+const counts = computeTraction(ledger);
 const dep = await read("evidence/deploy-v0.2.json");
 const depOld = await read("evidence/deploy-contract.json");
 const CR = 1_000_000;
@@ -96,30 +99,22 @@ const dashboard = {
   contract_version: ev.contract_version,
   contract_id: dep.contract_id,
   map: "tester_v1",
-  traction: {
-    external_verified_matches: 0,
-    external_completed_attestations: 0,
-    external_active_agent_grants: 0,
-    external_registered_testers: 0,
-    note: "External counts are honestly 0. No external users have been onboarded, contacted, or counted. Controlled DID evidence is shown separately and excluded from traction.",
-  },
+  traction: counts.traction,
   internal_controlled: {
     did: ev.identities.a_controlled.did,
-    excluded_from_traction: true,
+    ...counts.internal_controlled,
     role: "controlled DID used only for testnet e2e",
-    verified_matches: 1,
-    completed_attestations: 1,
-    active_agent_grants: 0,
     note: "Controlled evidence is separate from traction and is never counted as external traction.",
   },
+  traction_counts: counts.counts_meta,
   internal_tenant: {
     did: ev.identities.b_tenant.did,
     excluded_from_traction: true,
     role: "internal operator/tenant DID used for e2e",
   },
   measurement_notes: [
-    "External traction counts are numeric 0 and operator-observed; there is no external user activity to count.",
-    "The contract cannot trustlessly distinguish external vs controlled/tenant DIDs; separation is enforced by identity policy and evidence.",
+    "External traction counts are computed from evidence/traction-events.json: only events whose actor and counterparty DIDs are not in excluded_dids count. No hardcoded external numbers.",
+    "The contract cannot trustlessly distinguish external vs controlled/tenant DIDs; separation is enforced by the committed excluded_dids list and evidence references.",
     "Contract state does not expose a trustless global grant count; grant status is read per member via getMemberDelegation and recorded in evidence. Active grants shown for controlled/tenant are 0 after revoke.",
     "Testnet credits are not money. Costs vary per call; use ranges in evidence/cost-projection.json.",
   ],
@@ -129,6 +124,7 @@ const dashboard = {
     deploy_v0_1: "evidence/deploy-contract.json",
     e2e: "evidence/ui-e2e-final.json",
     cost_projection: "evidence/cost-projection.json",
+    traction_ledger: "evidence/traction-events.json",
   },
 };
 

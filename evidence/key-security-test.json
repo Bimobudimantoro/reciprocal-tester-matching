@@ -1,5 +1,5 @@
 {
-  "stamp_start": "2026-12-21T15:15:12.280Z",
+  "stamp_start": "2026-12-21T19:52:11.494Z",
   "base_url": "http://127.0.0.1:18798",
   "synthetic_only": true,
   "canary_values_stored_in_evidence": false,
@@ -64,7 +64,7 @@
     "format_invalid.live_region_announces": "Key format looks wrong. Use the official claim page key: 0x followed by 64 hex characters (0-9, a-f). Nothing was sent over the network.",
     "format_invalid.error_no_canary_length_or_hash": "checked actual length/hash",
     "auth_rejected": {
-      "status_text": "Authentication rejected by T3N testnet. Check that you pasted a current developer key from the official claim page. The key field was cleared; nothing was stored or logged.",
+      "status_text": "Authentication rejected by T3N testnet. The key format is valid but it was rejected (unregistered, expired, or unauthorized). Check that you pasted a current developer key from the official claim page. The key field was cleared; nothing was stored or logged.",
       "t3n_requests": 5,
       "forwarded_rpc_to_server": 1,
       "request_shapes": [
@@ -108,12 +108,12 @@
       "leak_hits": [],
       "error_short_hits": []
     },
-    "auth_rejected.friendly_auth_error": "Authentication rejected by T3N testnet. Check that you pasted a current developer key from the official claim page. The key field was cleared; nothing was stored or logged.",
+    "auth_rejected.friendly_auth_error": "Authentication rejected by T3N testnet. The key format is valid but it was rejected (unregistered, expired, or unauthorized). Check that you pasted a current developer key from the official claim page. The key field was cleared; nothing was stored or logged.",
     "auth_rejected.signed_requests_reached_server": "forwarded_rpc=1",
     "auth_rejected.request_is_rpc_signed_payload_not_key": "/t3n/api/trust-manifest,/t3n/status,/t3n/status,/t3n/api/rpc,/t3n/api/rpc",
-    "auth_rejected.live_region_announces": "Authentication rejected by T3N testnet. Check that you pasted a current developer key from the official claim page. The key field was cleared; nothing was stored or logged.",
-    "auth_rejected.error_no_key_fragment_length_or_hash": "Authentication rejected by T3N testnet. Check that you pasted a current developer key from the official claim page. The key field was cleared; nothing was stored or logged.",
-    "auth_rejected.error_no_derived_address_or_key_material": "Authentication rejected by T3N testnet. Check that you pasted a current developer key from the official claim page. The key field was cleared; nothing was stored or logged.",
+    "auth_rejected.live_region_announces": "Authentication rejected by T3N testnet. The key format is valid but it was rejected (unregistered, expired, or unauthorized). Check that you pasted a current developer key from the official claim page. The key field was cleared; nothing was stored or logged.",
+    "auth_rejected.error_no_key_fragment_length_or_hash": "Authentication rejected by T3N testnet. The key format is valid but it was rejected (unregistered, expired, or unauthorized). Check that you pasted a current developer key from the official claim page. The key field was cleared; nothing was stored or logged.",
+    "auth_rejected.error_no_derived_address_or_key_material": "Authentication rejected by T3N testnet. The key format is valid but it was rejected (unregistered, expired, or unauthorized). Check that you pasted a current developer key from the official claim page. The key field was cleared; nothing was stored or logged.",
     "network_error": {
       "status_text": "Network unavailable: could not reach T3N testnet through the same-origin proxy. Check your connection and try again. The key field was cleared; nothing was stored or logged.",
       "t3n_requests_attempted": 1,
@@ -125,15 +125,15 @@
     "network_failure.live_region_announces": "Network unavailable: could not reach T3N testnet through the same-origin proxy. Check your connection and try again. The key field was cleared; nothing was stored or logged.",
     "network_failure.error_no_key_fragment_length_or_hash": "Network unavailable: could not reach T3N testnet through the same-origin proxy. Check your connection and try again. The key field was cleared; nothing was stored or logged.",
     "sdk_error_scrub": {
-      "status_text": "Authentication rejected by T3N testnet. Check that you pasted a current developer key from the official claim page. The key field was cleared; nothing was stored or logged.",
-      "logged_error": "RpcError: RPC Error: invalid key prefix [redacted] suffix [redacted] full [redacted] length [redacted] sha [redacted]:[redacted]",
+      "status_text": "Authentication rejected by T3N testnet. The key format is valid but it was rejected (unregistered, expired, or unauthorized). Check that you pasted a current developer key from the official claim page. The key field was cleared; nothing was stored or logged.",
+      "logged_error": "RpcError: RPC Error: invalid key prefix [redacted] suffix [redacted] full [redacted] length [redacted] sha256 [redacted]",
       "leak_hits": [],
       "error_short_hits": []
     },
-    "sdk_error_scrub.friendly_auth_error_shown": "Authentication rejected by T3N testnet. Check that you pasted a current developer key from the official claim page. The key field was cleared; nothing was stored or logged.",
-    "sdk_error_scrub.logged_error_has_redaction_marker": "RpcError: RPC Error: invalid key prefix [redacted] suffix [redacted] full [redacted] length [redacted] sha [redacted]:[redacted]",
-    "sdk_error_scrub.logged_error_no_key_fragment_prefix_suffix": "RpcError: RPC Error: invalid key prefix [redacted] suffix [redacted] full [redacted] length [redacted] sha [redacted]:[redacted]",
-    "sdk_error_scrub.logged_error_no_length_or_hash": "RpcError: RPC Error: invalid key prefix [redacted] suffix [redacted] full [redacted] length [redacted] sha [redacted]:[redacted]",
+    "sdk_error_scrub.friendly_auth_error_shown": "Authentication rejected by T3N testnet. The key format is valid but it was rejected (unregistered, expired, or unauthorized). Check that you pasted a current developer key from the official claim page. The key field was cleared; nothing was stored or logged.",
+    "sdk_error_scrub.logged_error_has_redaction_marker": "RpcError: RPC Error: invalid key prefix [redacted] suffix [redacted] full [redacted] length [redacted] sha256 [redacted]",
+    "sdk_error_scrub.logged_error_no_key_fragment_prefix_suffix": "RpcError: RPC Error: invalid key prefix [redacted] suffix [redacted] full [redacted] length [redacted] sha256 [redacted]",
+    "sdk_error_scrub.logged_error_no_length_or_hash": "RpcError: RPC Error: invalid key prefix [redacted] suffix [redacted] full [redacted] length [redacted] sha256 [redacted]",
     "server_logs_empty_no_secret_or_canary": "stdout_bytes=0 stderr_bytes=0"
   },
   "server": {
@@ -157,6 +157,6 @@
     }
   },
   "fatal": null,
-  "stamp_end": "2026-12-21T15:15:14.559Z",
+  "stamp_end": "2026-12-21T19:52:13.876Z",
   "ok": true
 }

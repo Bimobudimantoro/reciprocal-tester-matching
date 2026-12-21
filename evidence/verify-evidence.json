@@ -1,8 +1,8 @@
 {
-  "stamp": "2026-12-21T15:16:02.881Z",
+  "stamp": "2026-12-21T19:56:11.229Z",
   "ok": true,
-  "passed": 44,
-  "total": 44,
+  "passed": 51,
+  "total": 51,
   "checks": [
     {
       "name": "e2e.all_required_assertions",
@@ -220,14 +220,49 @@
       "detail": ""
     },
     {
+      "name": "dashboard.update_mechanism_evidence",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "dashboard.matches_traction_ledger",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "proxy.audit_all_checks",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "render.node24_autodeploy_health",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ui.four_viewports_evidence",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "glitch.all_checks",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "xss.audit_all_checks",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "secret_scan.ok",
       "ok": true,
       "detail": "{\"leaks\":[],\"env_files\":{\".env\":{\"mode\":\"600\",\"tracked\":false},\".env.spike\":{\"mode\":\"600\",\"tracked\":false}},\"ignored\":{\".env\":true,\".env.spike\":true}}"
     }
   ],
   "secret_scan": {
-    "stamp": "2026-12-21T15:16:02.880Z",
-    "scanned_text_files": 77,
+    "stamp": "2026-12-21T19:56:11.229Z",
+    "scanned_text_files": 89,
     "secrets_checked": [
       "T3N_API_KEY",
       "T3N_API_KEY_SPIKE",

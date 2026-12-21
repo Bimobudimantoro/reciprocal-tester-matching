@@ -1,5 +1,5 @@
 {
-  "stamp_start": "2026-12-21T15:15:25.582Z",
+  "stamp_start": "2026-12-21T19:52:30.331Z",
   "checks": {
     "render.yaml.free_plan": {
       "ok": true,
@@ -22,6 +22,14 @@
       "detail": ""
     },
     "render.yaml.node_version_pinned": {
+      "ok": true,
+      "detail": ""
+    },
+    "node_version.exact_24_24_0": {
+      "ok": true,
+      "detail": "file=24.24.0"
+    },
+    "render.yaml.auto_deploy_enabled": {
       "ok": true,
       "detail": ""
     },
@@ -91,7 +99,7 @@
     }
   },
   "config": {
-    "node_version": "22.7.5",
+    "node_version": "24.24.0",
     "server_env_names": [
       "HOST",
       "PORT"
@@ -146,6 +154,6 @@
     "healthz_after_restart": 200
   },
   "secret_values_printed": false,
-  "stamp_end": "2026-12-21T15:15:25.969Z",
+  "stamp_end": "2026-12-21T19:52:30.716Z",
   "ok": true
 }

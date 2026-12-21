@@ -2,6 +2,7 @@
 // Does not call T3N; no credits are spent.
 import { readFile, writeFile } from "node:fs/promises";
 import { secretScan } from "./secret-scan.mjs";
+import { computeTraction } from "./traction-ledger.mjs";
 
 const read = async (p) => JSON.parse(await readFile(p, "utf8"));
 const checks = [];
@@ -14,6 +15,13 @@ const dep = await read("evidence/deploy-v0.2.json");
 const cost = await read("evidence/cost-projection.json");
 const live = await read("evidence/live-ui-check.json");
 const keySec = await read("evidence/key-security-test.json");
+const proxyAudit = await read("evidence/proxy-audit.json");
+const dashUpdate = await read("evidence/dashboard-update-test.json");
+const tractionLedger = await read("evidence/traction-events.json");
+const renderReady = await read("evidence/render-readiness.json");
+const uiAudit = await read("evidence/ui-audit.json");
+const glitch = await read("evidence/glitch-audit.json");
+const xssAudit = await read("evidence/xss-audit.json");
 
 const a = final.assertions;
 check("e2e.all_required_assertions", a.all_required === true);
@@ -67,6 +75,15 @@ check("keysec.proxy_signed_requests_not_key", keySec.checks["auth_rejected.signe
 check("live.ui_checks", live.checks.all_ok === true && String(live.base_url).includes("trycloudflare.com") && live.checks.storage_contains_key === false && live.checks.origin_only_requests === true && live.checks.dashboard_external_zeros === true);
 check("cost.projection_positive", cost.projection.total_no_agent_grants_low_credits > 0 && cost.projection.total_no_agent_grants_high_credits > cost.projection.total_no_agent_grants_low_credits && cost.projection.total_with_25_grant_revoke_high_credits > cost.projection.total_with_25_grant_revoke_low_credits);
 check("cost.owner_reads_measured", cost.summary.owner_entryGet_each.total_3_reads_credits > 0 && cost.summary.e2e_browser_total.credits > 0);
+
+const derived = computeTraction(tractionLedger);
+check("dashboard.update_mechanism_evidence", dashUpdate.ok === true && dashUpdate.checks.all_ok === true && dashUpdate.test_events_in_committed_dashboard === false && dashUpdate.checks["after_one_external_test_action.external_verified_matches_incremented"] === true && dashUpdate.checks["after_controlled_did_test_action.external_stays_1"] === true && dashUpdate.checks["after_controlled_did_test_action.controlled_2_still_excluded"] === true && dashUpdate.checks["commit_refuses_synthetic_per_event"] === true && dashUpdate.checks["commit_refuses_evidence_ref_outside_evidence"] === true);
+check("dashboard.matches_traction_ledger", JSON.stringify(dash.traction) === JSON.stringify(derived.traction) && dash.internal_controlled.verified_matches === derived.internal_controlled.verified_matches && dash.internal_controlled.completed_attestations === derived.internal_controlled.completed_attestations && dash.internal_controlled.excluded_from_traction === true && dash.traction_counts?.ledger_schema === "traction-events.v1");
+check("proxy.audit_all_checks", proxyAudit.ok === true && proxyAudit.checks.all_ok === true && proxyAudit.checks["allowlist.exact_sdk_methods_paths"] === true && proxyAudit.checks["headers.no_cookie_or_authorization_forwarded"] === true && proxyAudit.checks["headers.no_set_cookie_forwarded"] === true && proxyAudit.checks["body.oversize_413"] === true && proxyAudit.checks["rate_limit.total_429_after_limit"] === true && proxyAudit.checks["rate_limit.post_429_after_limit"] === true && proxyAudit.checks["server.no_stdout_or_stderr_logs"] === true);
+check("render.node24_autodeploy_health", renderReady.ok === true && renderReady.checks["node_version.exact_24_24_0"]?.ok === true && renderReady.checks["render.yaml.node_version_pinned"]?.ok === true && renderReady.checks["render.yaml.auto_deploy_enabled"]?.ok === true && renderReady.checks["server.healthz_200_ok"]?.ok === true);
+check("ui.four_viewports_evidence", uiAudit.checks.all_ok === true && uiAudit.checks.all_viewports_zero_overflow === true && uiAudit.checks.all_viewports_buttons_min_44 === true && uiAudit.checks.hero_two_files_and_redaction === true && uiAudit.checks.raw_json_all_viewports === true && uiAudit.checks.screenshot_count === true && Object.keys(uiAudit.viewports).join(",") === "mobile360,mobile390,desktop1440,desktop1920");
+check("glitch.all_checks", glitch.ok === true && glitch.checks.all_ok === true && glitch.checks["refresh_mid_connecting.clean_reset"] === true && glitch.checks["double_click.all_paid_buttons_invoked_once"] === true && glitch.checks["back_forward.restores_pages"] === true && glitch.checks["second_tab.independent_clean"] === true && glitch.checks["slow_network.busy_locks_ui_then_connects"] === true && glitch.checks["upstream_timeout.friendly_network_error"] === true && glitch.checks["dashboard_failure.honest_error_panel"] === true && glitch.checks["unregistered_key.friendly_auth_error_cleared"] === true);
+check("xss.audit_all_checks", xssAudit.ok === true && xssAudit.checks.all_ok === true && xssAudit.checks["static.no_unescaped_html_interpolation"] === true && xssAudit.checks["dynamic.dashboard_xss_escaped"] === true && xssAudit.checks["dynamic.tester_list_xss_escaped"] === true && xssAudit.checks["dynamic.check_result_xss_escaped"] === true && xssAudit.checks["dynamic.matches_xss_escaped"] === true && xssAudit.checks["dynamic.error_paths_scrub_key"] === true && xssAudit.checks["dynamic.canary_not_in_dom_url_storage_events"] === true && xssAudit.checks["dynamic.canary_not_in_network_payload_or_url"] === true && xssAudit.checks["dynamic.canary_not_in_console_or_page_errors"] === true && xssAudit.checks["dynamic.canary_not_in_server_logs"] === true && xssAudit.canary_values_stored_in_evidence === false);
 
 const scan = await secretScan();
 check("secret_scan.ok", scan.ok === true, JSON.stringify({ leaks: scan.leaks, env_files: scan.env_files, ignored: scan.env_ignored }));

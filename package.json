@@ -8,12 +8,13 @@
     "build:contract": "cd contract && cargo build --release --target wasm32-wasip2",
     "test:contract": "cd contract && cargo test",
     "dashboard": "node scripts/make-dashboard.mjs",
+    "dashboard:update": "node scripts/update-dashboard.mjs",
     "serve": "node server.mjs",
     "scan:secrets": "node --env-file=.env --env-file=.env.spike scripts/secret-scan.mjs",
     "verify": "node --env-file=.env --env-file=.env.spike scripts/verify-evidence.mjs",
     "test": "node --env-file=.env --env-file=.env.spike scripts/verify-evidence.mjs",
     "typecheck": "tsc --noEmit --skipLibCheck --module nodenext --moduleResolution nodenext --target es2022 --allowImportingTsExtensions --types node --allowJs --checkJs false scripts/*.ts spike/*.ts",
-    "check": "node --check server.mjs && node --check scripts/build-web.mjs && node --check scripts/make-dashboard.mjs && node --check scripts/verify-evidence.mjs && node --check scripts/secret-scan.mjs && node --check src/shared/crypto.js && node --check src/shared/keyvault.js && node --check web/src/main.js && node --check scripts/ui-audit.mjs && node --check scripts/render-check.mjs && node --check scripts/key-security-test.mjs"
+    "check": "node --check server.mjs && node --check scripts/build-web.mjs && node --check scripts/make-dashboard.mjs && node --check scripts/verify-evidence.mjs && node --check scripts/secret-scan.mjs && node --check src/shared/crypto.js && node --check src/shared/keyvault.js && node --check web/src/main.js && node --check scripts/ui-audit.mjs && node --check scripts/render-check.mjs && node --check scripts/key-security-test.mjs && node --check scripts/traction-ledger.mjs && node --check scripts/update-dashboard.mjs && node --check scripts/dashboard-update-test.mjs && node --check scripts/proxy-audit.mjs && node --check scripts/glitch-audit.mjs && node --check scripts/xss-audit.mjs"
   },
   "keywords": [],
   "author": "",

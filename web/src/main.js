@@ -7,6 +7,7 @@ import {
   encryptContactForRecipient, decryptSharedContact,
 } from "../../src/shared/crypto.js";
 import { saveContactKey, loadContactKey } from "../../src/shared/keyvault.js";
+import { errText, esc, scrubKeyLike, validateKeyFormat, classifyConnectError } from "./scrub.mjs";
 
 const BASE = location.origin + "/t3n";
 const TENANT_DID = "did:t3n:761ddd841b74b45e4d44cb31bf470e813b604f77";
@@ -22,67 +23,28 @@ const state = {
 window.__appEvents = [];
 
 const $ = (id) => document.getElementById(id);
-const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const short = (d) => (d && d.length > 26 ? `${d.slice(0, 16)}…${d.slice(-6)}` : String(d ?? ""));
+const sidOf = (id) => String(id ?? "").replace(/[^a-zA-Z0-9]/g, "_");
+const fmtTs = (v) => {
+  const d = new Date(Number(v) * 1000);
+  return Number.isNaN(d.getTime()) ? "INVALID TIMESTAMP" : d.toISOString();
+};
 const credits = (base) => {
   try { return (Number(BigInt(base)) / 1e6).toFixed(6); } catch { return String(base); }
 };
-const KEY_FORMAT_RE = /^0x[0-9a-fA-F]{64}$/;
-const REDACTED = "[redacted]";
-const rawErrText = (e) => {
-  if (e === null || e === undefined) return "";
-  if (typeof e === "string") return e;
-  const parts = [];
-  if (e?.name) parts.push(e.name);
-  if (e?.status) parts.push(`status=${e.status}`);
-  if (e?.message) parts.push(e.message);
-  if (parts.length) return parts.join(": ");
-  try { return JSON.stringify(e); } catch { return String(e); }
-};
-const scrubKeyLike = (text, key) => {
-  let s = String(text ?? "");
-  if (key) {
-    const k = String(key);
-    const body = k.replace(/^0x/i, "");
-    for (const frag of [k, body, body.toLowerCase(), body.toUpperCase()]) {
-      if (frag && frag.length >= 4) s = s.split(frag).join(REDACTED);
-    }
-    for (let i = 0; i + 8 <= body.length; i += 8) {
-      const frag = body.slice(i, i + 8);
-      s = s.split(frag).join(REDACTED);
-      s = s.split(frag.toLowerCase()).join(REDACTED);
-      s = s.split(frag.toUpperCase()).join(REDACTED);
-    }
-  }
-  s = s.replace(/0x[0-9a-fA-F]+/g, REDACTED);
-  s = s.replace(/\b[0-9a-fA-F]{8,}\b/g, REDACTED);
-  s = s.replace(/\b[A-Za-z0-9_-]{32,}\b/g, REDACTED);
-  s = s.replace(/\b(sha(?:-?256)?|hash|digest)\s*[:=]?\s*[0-9a-fA-F]+\b/gi, `$1 ${REDACTED}`);
-  s = s.replace(/\b(length|len|size)\s*[:=]?\s*\d+\b/gi, `$1 ${REDACTED}`);
-  s = s.replace(/\b\d+\s*[- ]?(chars?|characters?|bytes?|hex)\b/gi, REDACTED);
-  return s;
-};
-const errText = (e, key = "") => scrubKeyLike(rawErrText(e), key) || "unknown error";
-const validateKeyFormat = (raw) => {
-  const key = String(raw ?? "").trim();
-  if (!key) return { ok: false, reason: "empty" };
-  if (!KEY_FORMAT_RE.test(key) || /^0x0{64}$/i.test(key)) return { ok: false, reason: "format" };
-  return { ok: true, key };
-};
-const classifyConnectError = (e) => {
-  const status = Number(e?.status || e?.statusCode || 0);
-  const raw = rawErrText(e).toLowerCase();
-  if (status === 401 || status === 403 || /unauthori[sz]ed|forbidden|auth(?:entication)? (?:failed|rejected|denied|error)|invalid (?:api |developer )?key|invalid signature|signature (?:invalid|verification failed)|\b401\b|\b403\b|jwt|token (?:invalid|expired)/.test(raw)) return "auth";
-  if (status >= 500 || /failed to fetch|networkerror|network error|load failed|fetch failed|timed? ?out|timeout|econn|enotfound|eai_again|socket|proxy unavailable|\b502\b|\b503\b|\b504\b|offline|abort/.test(raw)) return "network";
-  return "unknown";
-};
 const CONNECT_ERROR_TEXT = {
   network: "Network unavailable: could not reach T3N testnet through the same-origin proxy. Check your connection and try again. The key field was cleared; nothing was stored or logged.",
-  auth: "Authentication rejected by T3N testnet. Check that you pasted a current developer key from the official claim page. The key field was cleared; nothing was stored or logged.",
+  auth: "Authentication rejected by T3N testnet. The key format is valid but it was rejected (unregistered, expired, or unauthorized). Check that you pasted a current developer key from the official claim page. The key field was cleared; nothing was stored or logged.",
   unknown: "Connection failed before authentication completed. Check your network and key, then try again. The key field was cleared; nothing was stored or logged.",
 };
+const scrubValue = (v, key = "") => {
+  if (typeof v === "string") return /error|message|stack|cause/i.test(key) ? scrubKeyLike(v) : v;
+  if (Array.isArray(v)) return v.map((x) => scrubValue(x, key));
+  if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, scrubValue(x, k)]));
+  return v;
+};
 const logEvent = (fn, ok, data) => {
-  window.__appEvents.push({ at: new Date().toISOString(), fn, ok, data });
+  window.__appEvents.push({ at: new Date().toISOString(), fn, ok, data: scrubValue(data) });
   if (window.__appEvents.length > 100) window.__appEvents.shift();
 };
 const setStatus = (id, msg, kind = "info") => {
@@ -162,6 +124,7 @@ async function connect() {
     return;
   }
   const key = check.key;
+  $("key-input").value = "";
   setBusy(true);
   setAuthInvalid(false);
   setAuthLive("");
@@ -389,7 +352,7 @@ function renderMatches() {
     return;
   }
   root.innerHTML = state.matches.map((m) => {
-    const sid = m.match_id.replace(/[^a-zA-Z0-9]/g, "_");
+    const sid = sidOf(m.match_id);
     const hasPub = typeof m.peer_contact_public_key === "string" && m.peer_contact_public_key.length > 0;
     const revealedText = state.revealed[m.match_id] || "";
     const revealedOk = revealedText.startsWith("Revealed peer contact:");
@@ -407,7 +370,7 @@ function renderMatches() {
       <div class="match-meta">
         <div><span class="meta-label">PEER DID</span><code>${esc(m.peer_did)}</code></div>
         <div><span class="meta-label">PEER CONTACT PUBLIC KEY</span><strong>${hasPub ? "AVAILABLE" : "MISSING"}</strong></div>
-        <div><span class="meta-label">COMPLETED AT</span><strong>${m.completed_at ? esc(new Date(Number(m.completed_at) * 1000).toISOString()) : "NOT COMPLETED"}</strong></div>
+        <div><span class="meta-label">COMPLETED AT</span><strong>${m.completed_at ? esc(fmtTs(m.completed_at)) : "NOT COMPLETED"}</strong></div>
         <div><span class="meta-label">SHARE READY</span><strong>${m.share_ready ? "YES" : "NO"}</strong></div>
       </div>
       <div class="match-flags">
@@ -465,7 +428,7 @@ async function matchAction(action, matchId) {
     } else if (action === "reveal") {
       const res = await execute("get_share", { match_id: matchId });
       logEvent("get_share", true, { match_id: matchId, result: res });
-      const sid = matchId.replace(/[^a-zA-Z0-9]/g, "_");
+      const sid = sidOf(matchId);
       const out = $(`revealed-${sid}`);
       if (!res.available) {
         const msg = "Not available yet: both parties must consent and peer must share first.";

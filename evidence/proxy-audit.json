@@ -1,0 +1,196 @@
+{
+  "stamp_start": "2026-12-21T19:50:39.150Z",
+  "checks": {
+    "allowlist.exact_sdk_methods_paths": true,
+    "body_limit.stricter_than_4mb": true,
+    "headers.no_cookie_or_authorization_forwarded": true,
+    "headers.no_set_cookie_forwarded": true,
+    "affinity.server_side_only_gclb_by_session": true,
+    "allowlist.get_trust_manifest_allowed": true,
+    "allowlist.get_status_allowed": true,
+    "allowlist.get_contracts_current_allowed": true,
+    "allowlist.disallowed_methods_paths_rejected": true,
+    "body.wrong_content_type_415": true,
+    "body.oversize_413": true,
+    "body.get_body_rejected_400": true,
+    "proxy.no_set_cookie_header_from_upstream": true,
+    "server.no_stdout_or_stderr_logs": true,
+    "rate_limit.total_429_after_limit": true,
+    "rate_limit.post_429_after_limit": true,
+    "rate_limit.servers_log_empty": true,
+    "all_ok": true
+  },
+  "measurements": {
+    "allowlist.exact_sdk_methods_paths": [
+      "GET /api/contracts/current",
+      "GET /api/trust-manifest",
+      "GET /status",
+      "POST /api/rpc"
+    ],
+    "body_limit.stricter_than_4mb": "max_body=262144",
+    "headers.no_cookie_or_authorization_forwarded": [
+      "session-id",
+      "content-type"
+    ],
+    "headers.no_set_cookie_forwarded": [
+      "content-type",
+      "session-id"
+    ],
+    "affinity.server_side_only_gclb_by_session": {
+      "affA": "GCLB=\"abc123\"",
+      "affB": "",
+      "sid_c": ""
+    },
+    "allowed_sdk_paths": {
+      "trust": 200,
+      "status": 200,
+      "attest": 200,
+      "contracts": 200,
+      "tee": 200
+    },
+    "denied_requests": [
+      {
+        "method": "POST",
+        "path": "/t3n/status",
+        "status": 405,
+        "expected": 405,
+        "upstream_echo": false
+      },
+      {
+        "method": "GET",
+        "path": "/t3n/api/rpc",
+        "status": 405,
+        "expected": 405,
+        "upstream_echo": false
+      },
+      {
+        "method": "OPTIONS",
+        "path": "/t3n/status",
+        "status": 405,
+        "expected": 405,
+        "upstream_echo": false
+      },
+      {
+        "method": "DELETE",
+        "path": "/t3n/status",
+        "status": 405,
+        "expected": 405,
+        "upstream_echo": false
+      },
+      {
+        "method": "GET",
+        "path": "/t3n/",
+        "status": 405,
+        "expected": 405,
+        "upstream_echo": false
+      },
+      {
+        "method": "POST",
+        "path": "/t3n/api/unknown",
+        "status": 405,
+        "expected": 405,
+        "upstream_echo": false
+      },
+      {
+        "method": "GET",
+        "path": "/t3n/status?x=1",
+        "status": 400,
+        "expected": 400,
+        "upstream_echo": false
+      },
+      {
+        "method": "GET",
+        "path": "/t3n/status?attestation=2",
+        "status": 400,
+        "expected": 400,
+        "upstream_echo": false
+      },
+      {
+        "method": "GET",
+        "path": "/t3n/api/contracts/current",
+        "status": 400,
+        "expected": 400,
+        "upstream_echo": false
+      },
+      {
+        "method": "GET",
+        "path": "/t3n/api/contracts/current?name=other",
+        "status": 400,
+        "expected": 400,
+        "upstream_echo": false
+      },
+      {
+        "method": "GET",
+        "path": "/t3n/api/contracts/current?name=tee%3Aauthorisations%2Fcontracts&x=1",
+        "status": 400,
+        "expected": 400,
+        "upstream_echo": false
+      },
+      {
+        "method": "GET",
+        "path": "/t3n/api/rpc?x=1",
+        "status": 405,
+        "expected": 405,
+        "upstream_echo": false
+      },
+      {
+        "method": "GET",
+        "path": "/t3n/../status",
+        "status": 400,
+        "expected": 400,
+        "upstream_echo": false
+      },
+      {
+        "method": "GET",
+        "path": "/t3n/api/%72pc",
+        "status": 400,
+        "expected": 400,
+        "upstream_echo": false
+      }
+    ],
+    "allowlist.disallowed_methods_paths_rejected": "POST /t3n/status=405,GET /t3n/api/rpc=405,OPTIONS /t3n/status=405,DELETE /t3n/status=405,GET /t3n/=405,POST /t3n/api/unknown=405,GET /t3n/status?x=1=400,GET /t3n/status?attestation=2=400,GET /t3n/api/contracts/current=400,GET /t3n/api/contracts/current?name=other=400,GET /t3n/api/contracts/current?name=tee%3Aauthorisations%2Fcontracts&x=1=400,GET /t3n/api/rpc?x=1=405,GET /t3n/../status=400,GET /t3",
+    "body.wrong_content_type_415": "status=415",
+    "body.oversize_413": "status=413",
+    "body.get_body_rejected_400": "status=400",
+    "server.no_stdout_or_stderr_logs": {
+      "stdout": 0,
+      "stderr": 0
+    },
+    "rate_limit_total": {
+      "max": 120,
+      "first_429_at": 121,
+      "count_429": 2
+    },
+    "rate_limit.total_429_after_limit": {
+      "max": 120,
+      "first_429_at": 121,
+      "count_429": 2
+    },
+    "rate_limit_post": {
+      "max": 60,
+      "first_429_at": 61,
+      "count_429": 2
+    },
+    "rate_limit.post_429_after_limit": {
+      "max": 60,
+      "first_429_at": 61,
+      "count_429": 2
+    },
+    "rate_limit.servers_log_empty": {
+      "s2": [
+        0,
+        0
+      ],
+      "s3": [
+        0,
+        0
+      ]
+    }
+  },
+  "server": {
+    "healthz": "ok"
+  },
+  "fatal": null,
+  "stamp_end": "2026-12-21T19:50:40.620Z",
+  "ok": true
+}

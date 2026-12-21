@@ -1,0 +1,181 @@
+{
+  "stamp_start": "2026-12-21T19:51:08.596Z",
+  "base_url": "http://127.0.0.1:18825",
+  "checks": {
+    "refresh_mid_connecting.clean_reset": true,
+    "double_click.all_paid_buttons_invoked_once": true,
+    "back_forward.restores_pages": true,
+    "second_tab.independent_clean": true,
+    "slow_network.busy_locks_ui_then_connects": true,
+    "upstream_timeout.friendly_network_error": true,
+    "dashboard_failure.honest_error_panel": true,
+    "unregistered_key.friendly_auth_error_cleared": true,
+    "console.no_unexpected_errors": true,
+    "all_ok": true,
+    "server.no_logs": true
+  },
+  "measurements": {
+    "refresh_mid_connect": {
+      "midState": {
+        "busy": true,
+        "connectDisabled": true
+      },
+      "afterReload": {
+        "busy": false,
+        "connectDisabled": false,
+        "keyValue": "",
+        "appHidden": true,
+        "status": ""
+      }
+    },
+    "refresh_mid_connecting.clean_reset": {
+      "busy": false,
+      "connectDisabled": false,
+      "keyValue": "",
+      "appHidden": true,
+      "status": ""
+    },
+    "double_click": {
+      "btn-store": {
+        "fn": "store",
+        "invocations": 1,
+        "ok": true
+      },
+      "btn-check": {
+        "fn": "match_check",
+        "invocations": 1,
+        "ok": true
+      },
+      "consent": {
+        "fn": "consent",
+        "invocations": 1,
+        "ok": true
+      },
+      "share": {
+        "fn": "share_contact",
+        "invocations": 1,
+        "ok": true
+      },
+      "reveal": {
+        "fn": "get_share",
+        "invocations": 1,
+        "ok": true
+      },
+      "attest": {
+        "fn": "attest",
+        "invocations": 1,
+        "ok": true
+      },
+      "btn-grant": {
+        "fn": "grant",
+        "invocations": 1,
+        "ok": true
+      },
+      "btn-revoke": {
+        "fn": "revoke",
+        "invocations": 1,
+        "ok": true
+      }
+    },
+    "double_click.all_paid_buttons_invoked_once": {
+      "btn-store": {
+        "fn": "store",
+        "invocations": 1,
+        "ok": true
+      },
+      "btn-check": {
+        "fn": "match_check",
+        "invocations": 1,
+        "ok": true
+      },
+      "consent": {
+        "fn": "consent",
+        "invocations": 1,
+        "ok": true
+      },
+      "share": {
+        "fn": "share_contact",
+        "invocations": 1,
+        "ok": true
+      },
+      "reveal": {
+        "fn": "get_share",
+        "invocations": 1,
+        "ok": true
+      },
+      "attest": {
+        "fn": "attest",
+        "invocations": 1,
+        "ok": true
+      },
+      "btn-grant": {
+        "fn": "grant",
+        "invocations": 1,
+        "ok": true
+      },
+      "btn-revoke": {
+        "fn": "revoke",
+        "invocations": 1,
+        "ok": true
+      }
+    },
+    "back_forward.restores_pages": {
+      "backOk": {
+        "url": "/",
+        "dashboard": true
+      },
+      "fwdOk": {
+        "url": "/?view=second",
+        "dashboard": true
+      }
+    },
+    "second_tab.independent_clean": {
+      "nums": 4,
+      "key": "",
+      "appHidden": true
+    },
+    "slow_network": {
+      "slowMid": {
+        "busy": true,
+        "disabledButtons": true,
+        "keyClearedWhileBusy": true
+      },
+      "slowEnd": {
+        "busy": false,
+        "status": "Connected as did:t3n:aa707872b96791270e4fbf24aa7f7445a9dcebd"
+      }
+    },
+    "slow_network.busy_locks_ui_then_connects": {
+      "slowMid": {
+        "busy": true,
+        "disabledButtons": true,
+        "keyClearedWhileBusy": true
+      },
+      "slowEnd": {
+        "busy": false,
+        "status": "Connected as did:t3n:aa707872b96791270e4fbf24aa7f7445a9dcebd"
+      }
+    },
+    "upstream_timeout.friendly_network_error": {
+      "status": "Network unavailable: could not reach T3N testnet through the same-origin proxy. Check your connection and try again. The key field was cleared; nothing was stored or logged.",
+      "key": "",
+      "aria": "true",
+      "busy": false
+    },
+    "dashboard_failure.honest_error_panel": "DASHBOARD / UNAVAILABLEDashboard unavailable: Error: dashboard.json status 500",
+    "unregistered_key.friendly_auth_error_cleared": {
+      "status": "Authentication rejected by T3N testnet. The key format is valid but it was rejected (unregistered, expired, or unauthori",
+      "key": "",
+      "aria": "true",
+      "domHasKey": false
+    },
+    "console.no_unexpected_errors": [],
+    "server.no_logs": {
+      "log_length": 0
+    }
+  },
+  "console_errors": [],
+  "fatal": null,
+  "stamp_end": "2026-12-21T19:51:43.952Z",
+  "ok": true
+}

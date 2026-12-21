@@ -1,28 +1,70 @@
 {
-  "stamp_start": "2026-12-21T15:15:17.516Z",
+  "stamp_start": "2026-12-21T19:52:11.495Z",
   "base_url": "http://127.0.0.1:8787",
   "viewports": {
-    "desktop": {
+    "mobile360": {
+      "width": 360,
+      "height": 800
+    },
+    "mobile390": {
+      "width": 390,
+      "height": 844
+    },
+    "desktop1440": {
       "width": 1440,
       "height": 900
     },
-    "mobile": {
-      "width": 390,
-      "height": 844
+    "desktop1920": {
+      "width": 1920,
+      "height": 1080
     }
   },
   "screenshots": [
-    "evidence/screenshots/landing-desktop.png",
-    "evidence/screenshots/landing-mobile.png",
-    "evidence/screenshots/profile-desktop.png",
-    "evidence/screenshots/profile-mobile.png",
-    "evidence/screenshots/dashboard-desktop.png",
-    "evidence/screenshots/dashboard-mobile.png",
-    "evidence/screenshots/match-desktop.png",
-    "evidence/screenshots/match-mobile.png"
+    "evidence/screenshots/landing-mobile360.png",
+    "evidence/screenshots/landing-mobile390.png",
+    "evidence/screenshots/landing-desktop1440.png",
+    "evidence/screenshots/landing-desktop1920.png",
+    "evidence/screenshots/profile-mobile360.png",
+    "evidence/screenshots/dashboard-mobile360.png",
+    "evidence/screenshots/dashboard-rawjson-mobile360.png",
+    "evidence/screenshots/profile-mobile390.png",
+    "evidence/screenshots/dashboard-mobile390.png",
+    "evidence/screenshots/dashboard-rawjson-mobile390.png",
+    "evidence/screenshots/profile-desktop1440.png",
+    "evidence/screenshots/dashboard-desktop1440.png",
+    "evidence/screenshots/dashboard-rawjson-desktop1440.png",
+    "evidence/screenshots/profile-desktop1920.png",
+    "evidence/screenshots/dashboard-desktop1920.png",
+    "evidence/screenshots/dashboard-rawjson-desktop1920.png",
+    "evidence/screenshots/match-mobile360.png",
+    "evidence/screenshots/match-mobile390.png",
+    "evidence/screenshots/match-desktop1440.png",
+    "evidence/screenshots/match-desktop1920.png"
   ],
   "measurements": {
-    "landing_desktop": {
+    "landing_mobile360": {
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "overflowPx": 0,
+      "buttons": {
+        "count": 1,
+        "minHeight": 44,
+        "below44": 0
+      },
+      "visible_stamps": []
+    },
+    "landing_mobile390": {
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflowPx": 0,
+      "buttons": {
+        "count": 1,
+        "minHeight": 44,
+        "below44": 0
+      },
+      "visible_stamps": []
+    },
+    "landing_desktop1440": {
       "scrollWidth": 1440,
       "innerWidth": 1440,
       "overflowPx": 0,
@@ -33,9 +75,9 @@
       },
       "visible_stamps": []
     },
-    "landing_mobile": {
-      "scrollWidth": 390,
-      "innerWidth": 390,
+    "landing_desktop1920": {
+      "scrollWidth": 1920,
+      "innerWidth": 1920,
       "overflowPx": 0,
       "buttons": {
         "count": 1,
@@ -44,9 +86,9 @@
       },
       "visible_stamps": []
     },
-    "profile_desktop": {
-      "scrollWidth": 1440,
-      "innerWidth": 1440,
+    "profile_mobile360": {
+      "scrollWidth": 360,
+      "innerWidth": 360,
       "overflowPx": 0,
       "buttons": {
         "count": 12,
@@ -57,7 +99,33 @@
         "ATTESTED"
       ]
     },
-    "profile_mobile": {
+    "dashboard_mobile360": {
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "overflowPx": 0,
+      "buttons": {
+        "count": 12,
+        "minHeight": 44,
+        "below44": 0
+      },
+      "visible_stamps": [
+        "ATTESTED"
+      ]
+    },
+    "dashboard_rawjson_mobile360": {
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "overflowPx": 0,
+      "buttons": {
+        "count": 12,
+        "minHeight": 44,
+        "below44": 0
+      },
+      "visible_stamps": [
+        "ATTESTED"
+      ]
+    },
+    "profile_mobile390": {
       "scrollWidth": 390,
       "innerWidth": 390,
       "overflowPx": 0,
@@ -70,20 +138,7 @@
         "ATTESTED"
       ]
     },
-    "dashboard_desktop": {
-      "scrollWidth": 1440,
-      "innerWidth": 1440,
-      "overflowPx": 0,
-      "buttons": {
-        "count": 12,
-        "minHeight": 44,
-        "below44": 0
-      },
-      "visible_stamps": [
-        "ATTESTED"
-      ]
-    },
-    "dashboard_mobile": {
+    "dashboard_mobile390": {
       "scrollWidth": 390,
       "innerWidth": 390,
       "overflowPx": 0,
@@ -96,7 +151,20 @@
         "ATTESTED"
       ]
     },
-    "match_desktop": {
+    "dashboard_rawjson_mobile390": {
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflowPx": 0,
+      "buttons": {
+        "count": 12,
+        "minHeight": 44,
+        "below44": 0
+      },
+      "visible_stamps": [
+        "ATTESTED"
+      ]
+    },
+    "profile_desktop1440": {
       "scrollWidth": 1440,
       "innerWidth": 1440,
       "overflowPx": 0,
@@ -109,7 +177,85 @@
         "ATTESTED"
       ]
     },
-    "match_mobile": {
+    "dashboard_desktop1440": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflowPx": 0,
+      "buttons": {
+        "count": 12,
+        "minHeight": 44,
+        "below44": 0
+      },
+      "visible_stamps": [
+        "ATTESTED"
+      ]
+    },
+    "dashboard_rawjson_desktop1440": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflowPx": 0,
+      "buttons": {
+        "count": 12,
+        "minHeight": 44,
+        "below44": 0
+      },
+      "visible_stamps": [
+        "ATTESTED"
+      ]
+    },
+    "profile_desktop1920": {
+      "scrollWidth": 1920,
+      "innerWidth": 1920,
+      "overflowPx": 0,
+      "buttons": {
+        "count": 12,
+        "minHeight": 44,
+        "below44": 0
+      },
+      "visible_stamps": [
+        "ATTESTED"
+      ]
+    },
+    "dashboard_desktop1920": {
+      "scrollWidth": 1920,
+      "innerWidth": 1920,
+      "overflowPx": 0,
+      "buttons": {
+        "count": 12,
+        "minHeight": 44,
+        "below44": 0
+      },
+      "visible_stamps": [
+        "ATTESTED"
+      ]
+    },
+    "dashboard_rawjson_desktop1920": {
+      "scrollWidth": 1920,
+      "innerWidth": 1920,
+      "overflowPx": 0,
+      "buttons": {
+        "count": 12,
+        "minHeight": 44,
+        "below44": 0
+      },
+      "visible_stamps": [
+        "ATTESTED"
+      ]
+    },
+    "match_mobile360": {
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "overflowPx": 0,
+      "buttons": {
+        "count": 12,
+        "minHeight": 44,
+        "below44": 0
+      },
+      "visible_stamps": [
+        "ATTESTED"
+      ]
+    },
+    "match_mobile390": {
       "scrollWidth": 390,
       "innerWidth": 390,
       "overflowPx": 0,
@@ -121,11 +267,158 @@
       "visible_stamps": [
         "ATTESTED"
       ]
+    },
+    "match_desktop1440": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflowPx": 0,
+      "buttons": {
+        "count": 12,
+        "minHeight": 44,
+        "below44": 0
+      },
+      "visible_stamps": [
+        "ATTESTED"
+      ]
+    },
+    "match_desktop1920": {
+      "scrollWidth": 1920,
+      "innerWidth": 1920,
+      "overflowPx": 0,
+      "buttons": {
+        "count": 12,
+        "minHeight": 44,
+        "below44": 0
+      },
+      "visible_stamps": [
+        "ATTESTED"
+      ]
+    }
+  },
+  "raw_json": {
+    "mobile360": {
+      "present": true,
+      "open": true,
+      "pre_visible": true,
+      "pre_text_length": 6185,
+      "pre_scroll_overflow_px": 0,
+      "page_overflow_px": 0
+    },
+    "mobile390": {
+      "present": true,
+      "open": true,
+      "pre_visible": true,
+      "pre_text_length": 6185,
+      "pre_scroll_overflow_px": 0,
+      "page_overflow_px": 0
+    },
+    "desktop1440": {
+      "present": true,
+      "open": true,
+      "pre_visible": true,
+      "pre_text_length": 6185,
+      "pre_scroll_overflow_px": 0,
+      "page_overflow_px": 0
+    },
+    "desktop1920": {
+      "present": true,
+      "open": true,
+      "pre_visible": true,
+      "pre_text_length": 6185,
+      "pre_scroll_overflow_px": 0,
+      "page_overflow_px": 0
     }
   },
   "console_errors": [],
   "checks": {
+    "landing_designs": {
+      "mobile360": {
+        "tester_files": 2,
+        "redaction_bars": 4,
+        "reciprocal_arrow_svg": true,
+        "seal_present": true,
+        "seal_within_visual": true,
+        "seal_text_clear_of_files": true,
+        "seal_text_inside_visual": true,
+        "dossier_labels": [
+          "CASE",
+          "STATUS",
+          "NETWORK",
+          "CONTRACT",
+          "EXTERNAL TESTERS"
+        ],
+        "hero_headline": "Find the builder who will test your demo. You test theirs."
+      },
+      "mobile390": {
+        "tester_files": 2,
+        "redaction_bars": 4,
+        "reciprocal_arrow_svg": true,
+        "seal_present": true,
+        "seal_within_visual": true,
+        "seal_text_clear_of_files": true,
+        "seal_text_inside_visual": true,
+        "dossier_labels": [
+          "CASE",
+          "STATUS",
+          "NETWORK",
+          "CONTRACT",
+          "EXTERNAL TESTERS"
+        ],
+        "hero_headline": "Find the builder who will test your demo. You test theirs."
+      },
+      "desktop1440": {
+        "tester_files": 2,
+        "redaction_bars": 4,
+        "reciprocal_arrow_svg": true,
+        "seal_present": true,
+        "seal_within_visual": true,
+        "seal_text_clear_of_files": true,
+        "seal_text_inside_visual": true,
+        "dossier_labels": [
+          "CASE",
+          "STATUS",
+          "NETWORK",
+          "CONTRACT",
+          "EXTERNAL TESTERS"
+        ],
+        "hero_headline": "Find the builder who will test your demo. You test theirs."
+      },
+      "desktop1920": {
+        "tester_files": 2,
+        "redaction_bars": 4,
+        "reciprocal_arrow_svg": true,
+        "seal_present": true,
+        "seal_within_visual": true,
+        "seal_text_clear_of_files": true,
+        "seal_text_inside_visual": true,
+        "dossier_labels": [
+          "CASE",
+          "STATUS",
+          "NETWORK",
+          "CONTRACT",
+          "EXTERNAL TESTERS"
+        ],
+        "hero_headline": "Find the builder who will test your demo. You test theirs."
+      }
+    },
     "landing_design": {
+      "tester_files": 2,
+      "redaction_bars": 4,
+      "reciprocal_arrow_svg": true,
+      "seal_present": true,
+      "seal_within_visual": true,
+      "seal_text_clear_of_files": true,
+      "seal_text_inside_visual": true,
+      "dossier_labels": [
+        "CASE",
+        "STATUS",
+        "NETWORK",
+        "CONTRACT",
+        "EXTERNAL TESTERS"
+      ],
+      "hero_headline": "Find the builder who will test your demo. You test theirs."
+    },
+    "landing_design_mobile": {
       "tester_files": 2,
       "redaction_bars": 4,
       "reciprocal_arrow_svg": true,
@@ -147,24 +440,13 @@
       "tag": "A",
       "outline": "2px solid rgb(255, 90, 54)"
     },
-    "landing_design_mobile": {
-      "tester_files": 2,
-      "redaction_bars": 4,
-      "reciprocal_arrow_svg": true,
-      "seal_present": true,
-      "seal_within_visual": true,
-      "seal_text_clear_of_files": true,
-      "seal_text_inside_visual": true,
-      "dossier_labels": [
-        "CASE",
-        "STATUS",
-        "NETWORK",
-        "CONTRACT",
-        "EXTERNAL TESTERS"
-      ],
-      "hero_headline": "Find the builder who will test your demo. You test theirs."
-    },
     "key_input_cleared": true,
+    "raw_json_open": {
+      "mobile360": true,
+      "mobile390": true,
+      "desktop1440": true,
+      "desktop1920": true
+    },
     "match_stamps": [
       "ATTESTED"
     ],
@@ -188,11 +470,15 @@
     "stamps_only_real_and_allowed": true,
     "landing_no_stamps": true,
     "zero_overflow": true,
+    "all_viewports_zero_overflow": true,
     "buttons_min_44": true,
+    "all_viewports_buttons_min_44": true,
     "no_console_errors": true,
     "hero_two_files_and_redaction": true,
     "dossier_required_labels": true,
+    "raw_json_all_viewports": true,
+    "screenshot_count": true,
     "all_ok": true
   },
-  "stamp_end": "2026-12-21T15:15:21.458Z"
+  "stamp_end": "2026-12-21T19:52:19.988Z"
 }

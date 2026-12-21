@@ -1,0 +1,121 @@
+{
+  "stamp_start": "2026-12-21T19:50:39.130Z",
+  "checks": {
+    "baseline.external_all_zero_real": true,
+    "baseline.controlled_separate_excluded": true,
+    "baseline.committed_dashboard_matches_ledger": true,
+    "updater.exit_zero": true,
+    "after_one_external_test_action.external_verified_matches_incremented": true,
+    "after_one_external_test_action.other_external_counts_zero": true,
+    "after_one_external_test_action.controlled_still_1_excluded": true,
+    "updater_step2.exit_zero": true,
+    "after_controlled_did_test_action.external_stays_1": true,
+    "after_controlled_did_test_action.controlled_2_still_excluded": true,
+    "test_only_ledger_refused_in_commit_mode": true,
+    "commit_refuses_synthetic_per_event": true,
+    "commit_refuses_evidence_ref_outside_evidence": true,
+    "committed_dashboard_unchanged_after_test": true,
+    "updater_output_only_in_tmp": true,
+    "updater_does_not_touch_web_dist": true,
+    "all_ok": true
+  },
+  "measurements": {
+    "baseline": {
+      "external": {
+        "external_verified_matches": 0,
+        "external_completed_attestations": 0,
+        "external_active_agent_grants": 0,
+        "external_registered_testers": 0,
+        "note": "External counts are derived only from traction events whose actor and counterparty DIDs are not in excluded_dids. No external user is counted without a recorded event."
+      },
+      "controlled": {
+        "excluded_from_traction": true,
+        "verified_matches": 1,
+        "completed_attestations": 1,
+        "active_agent_grants": 0
+      },
+      "counts_meta": {
+        "ledger_schema": "traction-events.v1",
+        "events_total": 2,
+        "events_counted": 2,
+        "events_excluded": 0,
+        "excluded_dids": {
+          "controlled": "did:t3n:aa707872b96791270e4fbf24aa7f7445a9dcebd1",
+          "tenant": "did:t3n:761ddd841b74b45e4d44cb31bf470e813b604f77"
+        },
+        "external_events": 0,
+        "controlled_events": 2
+      }
+    },
+    "after_one_external_test_action": {
+      "external": {
+        "external_verified_matches": 1,
+        "external_completed_attestations": 0,
+        "external_active_agent_grants": 0,
+        "external_registered_testers": 0,
+        "note": "External counts are derived only from traction events whose actor and counterparty DIDs are not in excluded_dids. No external user is counted without a recorded event."
+      },
+      "controlled": {
+        "did": "did:t3n:aa707872b96791270e4fbf24aa7f7445a9dcebd1",
+        "excluded_from_traction": true,
+        "verified_matches": 1,
+        "completed_attestations": 1,
+        "active_agent_grants": 0,
+        "role": "controlled DID used only for testnet e2e",
+        "note": "Controlled evidence is separate from traction and is never counted as external traction."
+      },
+      "counts_meta": {
+        "ledger_schema": "traction-events.v1",
+        "events_total": 3,
+        "events_counted": 3,
+        "events_excluded": 0,
+        "excluded_dids": {
+          "controlled": "did:t3n:aa707872b96791270e4fbf24aa7f7445a9dcebd1",
+          "tenant": "did:t3n:761ddd841b74b45e4d44cb31bf470e813b604f77"
+        },
+        "external_events": 1,
+        "controlled_events": 2
+      }
+    },
+    "after_one_external_test_action.external_verified_matches_incremented": "before=0 after=1",
+    "after_controlled_did_test_action": {
+      "external": {
+        "external_verified_matches": 1,
+        "external_completed_attestations": 0,
+        "external_active_agent_grants": 0,
+        "external_registered_testers": 0,
+        "note": "External counts are derived only from traction events whose actor and counterparty DIDs are not in excluded_dids. No external user is counted without a recorded event."
+      },
+      "controlled": {
+        "did": "did:t3n:aa707872b96791270e4fbf24aa7f7445a9dcebd1",
+        "excluded_from_traction": true,
+        "verified_matches": 2,
+        "completed_attestations": 1,
+        "active_agent_grants": 0,
+        "role": "controlled DID used only for testnet e2e",
+        "note": "Controlled evidence is separate from traction and is never counted as external traction."
+      },
+      "counts_meta": {
+        "ledger_schema": "traction-events.v1",
+        "events_total": 4,
+        "events_counted": 4,
+        "events_excluded": 0,
+        "excluded_dids": {
+          "controlled": "did:t3n:aa707872b96791270e4fbf24aa7f7445a9dcebd1",
+          "tenant": "did:t3n:761ddd841b74b45e4d44cb31bf470e813b604f77"
+        },
+        "external_events": 1,
+        "controlled_events": 3
+      }
+    },
+    "after_controlled_did_test_action.external_stays_1": "external=1",
+    "after_controlled_did_test_action.controlled_2_still_excluded": "controlled=2",
+    "test_only_ledger_refused_in_commit_mode": "file:///home/bimo/terminal3-build-scale/my-t3n-app/scripts/update-dashboard.mjs:23\n  throw new Error(\"test_only ledger r",
+    "commit_refuses_synthetic_per_event": "file:///home/bimo/terminal3-build-scale/my-t3n-app/scripts/update-dashboard.mjs:28\n    throw new Error(\"synthetic or tes",
+    "commit_refuses_evidence_ref_outside_evidence": "file:///home/bimo/terminal3-build-scale/my-t3n-app/scripts/update-dashboard.mjs:45\n  if (badRefs.length) throw new Error"
+  },
+  "test_events_in_committed_dashboard": false,
+  "fatal": null,
+  "stamp_end": "2026-12-21T19:50:39.253Z",
+  "ok": true
+}

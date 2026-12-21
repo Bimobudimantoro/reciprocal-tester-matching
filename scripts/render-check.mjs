@@ -20,6 +20,8 @@ check("render.yaml.build_command", /buildCommand:\s*npm ci && npm run build:web\
 check("render.yaml.start_command", /startCommand:\s*node server\.mjs\b/.test(render));
 check("render.yaml.health_check", /healthCheckPath:\s*\/healthz\b/.test(render));
 check("render.yaml.node_version_pinned", new RegExp(`key:\\s*NODE_VERSION\\s*\\n\\s*value:\\s*${nodeVersion.replace(/\./g, "\\.")}`).test(render));
+check("node_version.exact_24_24_0", nodeVersion === "24.24.0" && /value:\s*24\.24\.0\b/.test(render), `file=${nodeVersion}`);
+check("render.yaml.auto_deploy_enabled", /autoDeploy:\s*true\b/.test(render));
 const renderKeys = [...render.matchAll(/-\s*key:\s*([A-Z0-9_]+)/g)].map((m) => m[1]);
 check("render.yaml.no_secret_env_names", renderKeys.every((k) => !/T3N_API_KEY|T3N_API_KEY_SPIKE|AGENT_API_KEY|TENANT_API_KEY|API_KEY|SECRET|TOKEN|PASSWORD/i.test(k)) && renderKeys.length === 2, renderKeys.join(","));
 check("node_version.file", /^\d+\.\d+\.\d+$/.test(nodeVersion));

@@ -8,9 +8,9 @@ services:
     buildCommand: npm ci && npm run build:web
     startCommand: node server.mjs
     healthCheckPath: /healthz
-    autoDeploy: false
+    autoDeploy: true
     envVars:
       - key: NODE_VERSION
-        value: 22.7.5
+        value: 24.24.0
       - key: HOST
         value: 0.0.0.0
