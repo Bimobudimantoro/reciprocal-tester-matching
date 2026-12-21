@@ -13,7 +13,7 @@
     "verify": "node --env-file=.env --env-file=.env.spike scripts/verify-evidence.mjs",
     "test": "node --env-file=.env --env-file=.env.spike scripts/verify-evidence.mjs",
     "typecheck": "tsc --noEmit --skipLibCheck --module nodenext --moduleResolution nodenext --target es2022 --allowImportingTsExtensions --types node --allowJs --checkJs false scripts/*.ts spike/*.ts",
-    "check": "node --check server.mjs && node --check scripts/build-web.mjs && node --check scripts/make-dashboard.mjs && node --check scripts/verify-evidence.mjs && node --check scripts/secret-scan.mjs && node --check src/shared/crypto.js && node --check src/shared/keyvault.js && node --check web/src/main.js && node --check scripts/ui-audit.mjs && node --check scripts/render-check.mjs"
+    "check": "node --check server.mjs && node --check scripts/build-web.mjs && node --check scripts/make-dashboard.mjs && node --check scripts/verify-evidence.mjs && node --check scripts/secret-scan.mjs && node --check src/shared/crypto.js && node --check src/shared/keyvault.js && node --check web/src/main.js && node --check scripts/ui-audit.mjs && node --check scripts/render-check.mjs && node --check scripts/key-security-test.mjs"
   },
   "keywords": [],
   "author": "",

@@ -13,6 +13,7 @@ const dashUi = await read("evidence/dashboard-ui-check.json");
 const dep = await read("evidence/deploy-v0.2.json");
 const cost = await read("evidence/cost-projection.json");
 const live = await read("evidence/live-ui-check.json");
+const keySec = await read("evidence/key-security-test.json");
 
 const a = final.assertions;
 check("e2e.all_required_assertions", a.all_required === true);
@@ -53,7 +54,15 @@ check("deploy.no_new_org_agent", dep.org_did === "did:t3n:acc86373c6e14e4c664e91
 check("dashboard.external_zeros_numeric", dash.traction.external_verified_matches === 0 && dash.traction.external_completed_attestations === 0 && dash.traction.external_active_agent_grants === 0 && dash.traction.external_registered_testers === 0);
 check("dashboard.controlled_separate_excluded", dash.internal_controlled.did === "did:t3n:aa707872b96791270e4fbf24aa7f7445a9dcebd1" && dash.internal_controlled.excluded_from_traction === true);
 check("dashboard.controlled_counts", dash.internal_controlled.verified_matches === 1 && dash.internal_controlled.completed_attestations === 1);
-check("dashboard.ui_checks", dashUi.checks.all_ok === true && dashUi.checks.dashboard_external_zeros === true && dashUi.checks.controlled_separate_excluded === true && dashUi.checks.storage_contains_key === false && dashUi.checks.origin_only_requests === true);
+check("dashboard.ui_checks", dashUi.checks.all_ok === true && dashUi.checks.dashboard_external_zeros === true && dashUi.checks.controlled_separate_excluded === true && dashUi.checks.storage_contains_key === false && dashUi.checks.origin_only_requests === true && dashUi.checks.dashboard_updated_visible === true && dashUi.checks.cost_rounded_in_card === true && dashUi.checks.raw_json_keeps_precision === true);
+
+check("keysec.all_checks", keySec.ok === true && keySec.checks.all_ok === true && keySec.synthetic_only === true && keySec.canary_values_stored_in_evidence === false);
+check("keysec.local_format_gate_no_network", keySec.checks["format_invalid.no_network_requests"] === true && keySec.checks["format_invalid.friendly_format_error"] === true && keySec.checks["format_invalid.key_field_cleared"] === true && keySec.checks["format_invalid.aria_invalid_true"] === true && keySec.checks["format_invalid.live_region_announces"] === true);
+check("keysec.friendly_distinct_errors", keySec.checks["auth_rejected.friendly_auth_error"] === true && keySec.checks["network_failure.friendly_network_error"] === true && keySec.checks.errors_are_distinct_format_network_auth === true);
+check("keysec.clear_on_success_and_failure", keySec.checks["format_invalid.key_field_cleared"] === true && keySec.checks["auth_rejected.key_field_cleared"] === true && keySec.checks["network_failure.key_field_cleared"] === true && keySec.checks["sdk_error_scrub.key_field_cleared"] === true && keySec.checks["typing_clears_old_format_error"] === true && keySec.checks["typing_clears_old_auth_error"] === true && keySec.checks["typing_clears_old_sdk_error"] === true);
+check("keysec.sdk_error_scrub_no_fragments", keySec.checks["sdk_error_scrub.friendly_auth_error_shown"] === true && keySec.checks["sdk_error_scrub.logged_error_has_redaction_marker"] === true && keySec.checks["sdk_error_scrub.logged_error_no_key_fragment_prefix_suffix"] === true && keySec.checks["sdk_error_scrub.logged_error_no_length_or_hash"] === true && keySec.checks["sdk_error_scrub.canary_not_in_dom_url_storage_network_console_server"] === true);
+check("keysec.canary_never_anywhere", keySec.checks["canary_never_anywhere_full_run"] === true && keySec.checks["auth_rejected.canary_not_in_dom"] === true && keySec.checks["auth_rejected.canary_not_in_url_storage"] === true && keySec.checks["auth_rejected.canary_not_in_network_payload_to_server"] === true && keySec.checks["auth_rejected.canary_not_in_console_or_page_errors"] === true && keySec.checks["auth_rejected.canary_not_in_server_logs"] === true && keySec.checks["auth_rejected.canary_not_in_app_events"] === true);
+check("keysec.proxy_signed_requests_not_key", keySec.checks["auth_rejected.signed_requests_reached_server"] === true && keySec.checks["auth_rejected.request_is_rpc_signed_payload_not_key"] === true && keySec.checks["server_audit.no_secret_env_names"] === true && keySec.checks["server_audit.proxy_t3n_signed_forwarding"] === true && keySec.checks["server_logs_empty_no_secret_or_canary"] === true);
 
 check("live.ui_checks", live.checks.all_ok === true && String(live.base_url).includes("trycloudflare.com") && live.checks.storage_contains_key === false && live.checks.origin_only_requests === true && live.checks.dashboard_external_zeros === true);
 check("cost.projection_positive", cost.projection.total_no_agent_grants_low_credits > 0 && cost.projection.total_no_agent_grants_high_credits > cost.projection.total_no_agent_grants_low_credits && cost.projection.total_with_25_grant_revoke_high_credits > cost.projection.total_with_25_grant_revoke_low_credits);

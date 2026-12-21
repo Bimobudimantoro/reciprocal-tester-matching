@@ -1,5 +1,5 @@
 {
-  "stamp": "2026-12-21T14:48:15.564Z",
+  "stamp": "2026-12-21T15:15:15.972Z",
   "base_url": "http://127.0.0.1:8787",
   "checks": {
     "testnet_warning_visible": true,
@@ -28,6 +28,9 @@
       "0"
     ],
     "dashboard_external_zeros": true,
+    "dashboard_updated_visible": true,
+    "cost_rounded_in_card": true,
+    "raw_json_keeps_precision": true,
     "controlled_separate_excluded": true,
     "privacy_text_visible": true,
     "all_ok": true

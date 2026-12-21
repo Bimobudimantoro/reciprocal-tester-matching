@@ -135,19 +135,21 @@
           </div>
           <span class="sheet-index" aria-hidden="true">01</span>
         </div>
-        <p class="note">Use the developer key from the official T3N claim page. The key is held only in this browser tab's memory, signs only inside browser WASM, and is never sent to this app's server, stored, logged, or put in analytics. This demo does not claim email-OTP or OIDC onboarding.</p>
+        <p class="note">Get your developer key from the <a href="https://www.terminal3.io/claim-page" target="_blank" rel="noopener noreferrer">official T3N claim page</a>. Format: <code>0x</code> followed by 64 hexadecimal characters (0-9, a-f). Never share your developer key with anyone — not with this demo's operator, in chat, email, or any other site. Paste it only into the password field below. The key is held only in this browser tab's memory, signs only inside browser WASM, and is never sent to this app's server, stored, logged, or put in analytics. This demo does not claim email-OTP or OIDC onboarding.</p>
         <div class="field-row">
           <div class="field grow">
             <label for="key-input">Developer key (password field)</label>
-            <input id="key-input" data-testid="key-input" type="password" autocomplete="off" spellcheck="false" placeholder="Paste testnet developer key">
+            <input id="key-input" data-testid="key-input" type="password" autocomplete="off" spellcheck="false" placeholder="Paste testnet developer key (0x + 64 hex)" aria-describedby="key-format-hint auth-status" aria-invalid="false">
           </div>
           <div class="action-block">
             <span class="cost-est">Est. session auth: ~30–80 credits (measured; varies)</span>
             <button id="btn-connect" data-testid="btn-connect" class="primary">Connect to T3N testnet</button>
           </div>
         </div>
-        <p id="auth-status" data-testid="auth-status" class="status" role="status"></p>
-        <p class="micro">KEY BOUNDARY · Password field · autocomplete off · cleared from input after connect · never in localStorage or sessionStorage.</p>
+        <p id="key-format-hint" class="micro">FORMAT GUIDE · 0x followed by 64 hex characters (0-9, a-f) · wrong format is rejected locally in the browser before any network request · never share your key with anyone.</p>
+        <p id="auth-status" data-testid="auth-status" class="status" role="status" aria-live="polite" aria-atomic="true"></p>
+        <p id="auth-live" class="sr-only" role="alert" aria-live="assertive" aria-atomic="true"></p>
+        <p class="micro">KEY BOUNDARY · Password field · autocomplete off · cleared after success or failure · never in localStorage or sessionStorage · same-origin /t3n/* proxy receives only SDK transport/RPC requests (signing happens in browser WASM) and never receives the developer key.</p>
       </section>
 
       <section id="app" class="hidden">

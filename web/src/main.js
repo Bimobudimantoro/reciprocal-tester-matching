@@ -27,12 +27,59 @@ const short = (d) => (d && d.length > 26 ? `${d.slice(0, 16)}…${d.slice(-6)}` 
 const credits = (base) => {
   try { return (Number(BigInt(base)) / 1e6).toFixed(6); } catch { return String(base); }
 };
-const errText = (e) => {
+const KEY_FORMAT_RE = /^0x[0-9a-fA-F]{64}$/;
+const REDACTED = "[redacted]";
+const rawErrText = (e) => {
+  if (e === null || e === undefined) return "";
+  if (typeof e === "string") return e;
   const parts = [];
   if (e?.name) parts.push(e.name);
   if (e?.status) parts.push(`status=${e.status}`);
   if (e?.message) parts.push(e.message);
-  return parts.join(": ") || String(e);
+  if (parts.length) return parts.join(": ");
+  try { return JSON.stringify(e); } catch { return String(e); }
+};
+const scrubKeyLike = (text, key) => {
+  let s = String(text ?? "");
+  if (key) {
+    const k = String(key);
+    const body = k.replace(/^0x/i, "");
+    for (const frag of [k, body, body.toLowerCase(), body.toUpperCase()]) {
+      if (frag && frag.length >= 4) s = s.split(frag).join(REDACTED);
+    }
+    for (let i = 0; i + 8 <= body.length; i += 8) {
+      const frag = body.slice(i, i + 8);
+      s = s.split(frag).join(REDACTED);
+      s = s.split(frag.toLowerCase()).join(REDACTED);
+      s = s.split(frag.toUpperCase()).join(REDACTED);
+    }
+  }
+  s = s.replace(/0x[0-9a-fA-F]+/g, REDACTED);
+  s = s.replace(/\b[0-9a-fA-F]{8,}\b/g, REDACTED);
+  s = s.replace(/\b[A-Za-z0-9_-]{32,}\b/g, REDACTED);
+  s = s.replace(/\b(sha(?:-?256)?|hash|digest)\s*[:=]?\s*[0-9a-fA-F]+\b/gi, `$1 ${REDACTED}`);
+  s = s.replace(/\b(length|len|size)\s*[:=]?\s*\d+\b/gi, `$1 ${REDACTED}`);
+  s = s.replace(/\b\d+\s*[- ]?(chars?|characters?|bytes?|hex)\b/gi, REDACTED);
+  return s;
+};
+const errText = (e, key = "") => scrubKeyLike(rawErrText(e), key) || "unknown error";
+const validateKeyFormat = (raw) => {
+  const key = String(raw ?? "").trim();
+  if (!key) return { ok: false, reason: "empty" };
+  if (!KEY_FORMAT_RE.test(key) || /^0x0{64}$/i.test(key)) return { ok: false, reason: "format" };
+  return { ok: true, key };
+};
+const classifyConnectError = (e) => {
+  const status = Number(e?.status || e?.statusCode || 0);
+  const raw = rawErrText(e).toLowerCase();
+  if (status === 401 || status === 403 || /unauthori[sz]ed|forbidden|auth(?:entication)? (?:failed|rejected|denied|error)|invalid (?:api |developer )?key|invalid signature|signature (?:invalid|verification failed)|\b401\b|\b403\b|jwt|token (?:invalid|expired)/.test(raw)) return "auth";
+  if (status >= 500 || /failed to fetch|networkerror|network error|load failed|fetch failed|timed? ?out|timeout|econn|enotfound|eai_again|socket|proxy unavailable|\b502\b|\b503\b|\b504\b|offline|abort/.test(raw)) return "network";
+  return "unknown";
+};
+const CONNECT_ERROR_TEXT = {
+  network: "Network unavailable: could not reach T3N testnet through the same-origin proxy. Check your connection and try again. The key field was cleared; nothing was stored or logged.",
+  auth: "Authentication rejected by T3N testnet. Check that you pasted a current developer key from the official claim page. The key field was cleared; nothing was stored or logged.",
+  unknown: "Connection failed before authentication completed. Check your network and key, then try again. The key field was cleared; nothing was stored or logged.",
 };
 const logEvent = (fn, ok, data) => {
   window.__appEvents.push({ at: new Date().toISOString(), fn, ok, data });
@@ -42,7 +89,20 @@ const setStatus = (id, msg, kind = "info") => {
   const el = $(id);
   if (!el) return;
   el.textContent = msg;
-  el.className = `status ${kind}`;
+  el.className = msg ? `status ${kind}` : "status";
+};
+const setAuthInvalid = (on) => {
+  const input = $("key-input");
+  if (input) input.setAttribute("aria-invalid", on ? "true" : "false");
+};
+const setAuthLive = (msg) => {
+  const live = $("auth-live");
+  if (live) live.textContent = msg;
+};
+const authError = (msg) => {
+  setStatus("auth-status", msg, "err");
+  setAuthInvalid(true);
+  setAuthLive(msg);
 };
 const setGlobal = (msg, kind = "info") => setStatus("global-status", msg, kind);
 const setBusy = (on) => {
@@ -90,9 +150,21 @@ async function execute(fn, input = {}) {
 }
 
 async function connect() {
-  const key = $("key-input").value.trim();
-  if (!key) { setStatus("auth-status", "Paste a testnet developer key first.", "err"); return; }
+  if (state.busy) return;
+  const check = validateKeyFormat($("key-input").value);
+  if (!check.ok) {
+    $("key-input").value = "";
+    const msg = check.reason === "empty"
+      ? "Paste your T3N testnet developer key first. Get it from the official claim page; format is 0x followed by 64 hex characters. Nothing was sent over the network."
+      : "Key format looks wrong. Use the official claim page key: 0x followed by 64 hex characters (0-9, a-f). Nothing was sent over the network.";
+    authError(msg);
+    logEvent("connect", false, { stage: "format", reason: check.reason, network: false });
+    return;
+  }
+  const key = check.key;
   setBusy(true);
+  setAuthInvalid(false);
+  setAuthLive("");
   setStatus("auth-status", "Connecting to T3N testnet via same-origin proxy…", "info");
   try {
     setEnvironment("testnet");
@@ -118,6 +190,8 @@ async function connect() {
     $("agent-did").textContent = AGENT_DID;
     $("app").classList.remove("hidden");
     setDossier("CONNECTED · READY");
+    setAuthInvalid(false);
+    setAuthLive("");
     setStatus("auth-status", `Connected as ${state.did}. Developer key cleared from the input; kept only in tab memory for signing.`, "ok");
     logEvent("connect", true, { did: state.did, version });
     await refreshBalance();
@@ -125,9 +199,12 @@ async function connect() {
     await refreshMatches();
     await loadDashboard();
   } catch (e) {
-    logEvent("connect", false, { error: errText(e) });
-    setStatus("auth-status", `Connection failed: ${errText(e)}`, "err");
+    const category = classifyConnectError(e);
+    const msg = CONNECT_ERROR_TEXT[category];
+    logEvent("connect", false, { stage: "sdk", category, error: errText(e, key) });
+    authError(msg);
   } finally {
+    $("key-input").value = "";
     setBusy(false);
   }
 }
@@ -496,7 +573,10 @@ async function loadDashboard() {
       ["External registered testers", t.external_registered_testers ?? 0],
     ];
     const ms = d.cost_credits?.measured_summary || {};
-    const num = (v) => (typeof v === "number" ? v.toFixed(6) : "n/a");
+    const num = (v) => (typeof v === "number" ? (Math.round(v * 100) / 100).toFixed(2) : "n/a");
+    const updatedIso = d.generated_at && !Number.isNaN(new Date(d.generated_at).getTime())
+      ? new Date(d.generated_at).toISOString()
+      : "unknown";
     const costRows = [
       ["Store profile (avg)", ms.store_profile?.avg_credits],
       ["match_check non-match", ms.match_check_nonmatch?.credits],
@@ -516,7 +596,10 @@ async function loadDashboard() {
           <span class="meta-label">EXTERNAL TRACTION / HONEST ZERO</span>
           <p class="note ledger-intro">External counts are measured/observed zeros: no external users have been onboarded, contacted, or claimed as traction. Internal controlled DID evidence is separate below and excluded from traction.</p>
         </div>
-        <span class="ledger-contract">CONTRACT ID ${esc(d.contract_id ?? "1345")} · VERSION ${esc(d.contract_version ?? "0.2.0")} · MAP ${esc(d.map ?? "tester_v1")}</span>
+        <div class="ledger-stamps">
+          <span class="ledger-contract">CONTRACT ID ${esc(d.contract_id ?? "1345")} · VERSION ${esc(d.contract_version ?? "0.2.0")} · MAP ${esc(d.map ?? "tester_v1")}</span>
+          <span class="ledger-updated" data-testid="dashboard-updated"><span class="meta-label">LAST UPDATED</span><strong>${esc(updatedIso)}</strong></span>
+        </div>
       </div>
       <div class="ledger-grid">${boxes.map(([lbl, value]) => `<div class="ledger-cell"><div class="ledger-num" data-testid="dash-num">${esc(value)}</div><div class="ledger-label">${esc(lbl)}</div></div>`).join("")}</div>
       <div class="ledger-two-col">
@@ -525,7 +608,7 @@ async function loadDashboard() {
           <table class="cost-table">
             <tbody>${costRows.map(([lbl, value]) => `<tr><td>${esc(lbl)}</td><td>${esc(num(value))}</td></tr>`).join("")}</tbody>
           </table>
-          <p class="micro">Measured testnet credits; 1 credit = 1,000,000 base units. Costs vary per call. Testnet credits are not money.</p>
+          <p class="micro">Measured testnet credits; 1 credit = 1,000,000 base units. Costs rounded to 2 decimals in this ledger; full precision is preserved in Raw aggregate JSON below. Costs vary per call. Testnet credits are not money.</p>
         </div>
         <div class="controlled-ledger" data-testid="controlled-separate">
           <span class="meta-label">CONTROLLED SEPARATION / EXCLUDED FROM TRACTION</span>
@@ -545,6 +628,15 @@ async function loadDashboard() {
 
 $("btn-connect").addEventListener("click", connect);
 $("key-input").addEventListener("keydown", (e) => { if (e.key === "Enter") connect(); });
+$("key-input").addEventListener("input", () => {
+  const status = $("auth-status");
+  if (status && status.classList.contains("err")) {
+    status.textContent = "";
+    status.className = "status";
+  }
+  setAuthInvalid(false);
+  setAuthLive("");
+});
 $("btn-disconnect").addEventListener("click", disconnect);
 $("btn-store").addEventListener("click", storeProfile);
 $("btn-list").addEventListener("click", loadTesters);

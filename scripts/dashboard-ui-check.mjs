@@ -31,6 +31,12 @@ out.checks.storage_contains_key = await page.evaluate((k) => {
 const nums = await page.locator('[data-testid="dash-num"]').allTextContents();
 out.checks.dashboard_numbers = nums;
 out.checks.dashboard_external_zeros = nums.length === 4 && nums.every((n) => n.trim() === "0");
+const updatedText = await page.locator('[data-testid="dashboard-updated"]').textContent();
+out.checks.dashboard_updated_visible = updatedText.includes("LAST UPDATED") && /\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/.test(updatedText);
+const costCardText = await page.locator(".cost-table").textContent();
+out.checks.cost_rounded_in_card = costCardText.includes("212.32") && !costCardText.includes("212.315043");
+const rawJsonText = await page.locator("#dashboard details pre").textContent();
+out.checks.raw_json_keeps_precision = rawJsonText.includes("212.315043");
 const controlledText = await page.locator('[data-testid="controlled-separate"]').textContent();
 out.checks.controlled_separate_excluded = controlledText.includes("excluded from traction") && controlledText.includes("verified matches: 1") && controlledText.includes("completed two-party attestations: 1");
 out.checks.privacy_text_visible = (await page.locator("#privacy-card").textContent()).includes("owner entryGet can see ciphertext only");

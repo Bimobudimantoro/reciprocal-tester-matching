@@ -1,5 +1,5 @@
 {
-  "stamp_start": "2026-12-21T14:48:17.496Z",
+  "stamp_start": "2026-12-21T15:15:17.516Z",
   "base_url": "http://127.0.0.1:8787",
   "viewports": {
     "desktop": {
@@ -131,6 +131,8 @@
       "reciprocal_arrow_svg": true,
       "seal_present": true,
       "seal_within_visual": true,
+      "seal_text_clear_of_files": true,
+      "seal_text_inside_visual": true,
       "dossier_labels": [
         "CASE",
         "STATUS",
@@ -145,6 +147,23 @@
       "tag": "A",
       "outline": "2px solid rgb(255, 90, 54)"
     },
+    "landing_design_mobile": {
+      "tester_files": 2,
+      "redaction_bars": 4,
+      "reciprocal_arrow_svg": true,
+      "seal_present": true,
+      "seal_within_visual": true,
+      "seal_text_clear_of_files": true,
+      "seal_text_inside_visual": true,
+      "dossier_labels": [
+        "CASE",
+        "STATUS",
+        "NETWORK",
+        "CONTRACT",
+        "EXTERNAL TESTERS"
+      ],
+      "hero_headline": "Find the builder who will test your demo. You test theirs."
+    },
     "key_input_cleared": true,
     "match_stamps": [
       "ATTESTED"
@@ -155,6 +174,8 @@
       "reciprocal_arrow_svg": true,
       "seal_present": true,
       "seal_within_visual": true,
+      "seal_text_clear_of_files": true,
+      "seal_text_inside_visual": true,
       "dossier_labels": [
         "CASE",
         "STATUS",
@@ -173,5 +194,5 @@
     "dossier_required_labels": true,
     "all_ok": true
   },
-  "stamp_end": "2026-12-21T14:48:21.607Z"
+  "stamp_end": "2026-12-21T15:15:21.458Z"
 }

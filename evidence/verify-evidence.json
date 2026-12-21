@@ -1,8 +1,8 @@
 {
-  "stamp": "2026-12-21T14:48:48.737Z",
+  "stamp": "2026-12-21T15:16:02.881Z",
   "ok": true,
-  "passed": 37,
-  "total": 37,
+  "passed": 44,
+  "total": 44,
   "checks": [
     {
       "name": "e2e.all_required_assertions",
@@ -170,6 +170,41 @@
       "detail": ""
     },
     {
+      "name": "keysec.all_checks",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "keysec.local_format_gate_no_network",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "keysec.friendly_distinct_errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "keysec.clear_on_success_and_failure",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "keysec.sdk_error_scrub_no_fragments",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "keysec.canary_never_anywhere",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "keysec.proxy_signed_requests_not_key",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "live.ui_checks",
       "ok": true,
       "detail": ""
@@ -191,8 +226,8 @@
     }
   ],
   "secret_scan": {
-    "stamp": "2026-12-21T14:48:48.737Z",
-    "scanned_text_files": 75,
+    "stamp": "2026-12-21T15:16:02.880Z",
+    "scanned_text_files": 77,
     "secrets_checked": [
       "T3N_API_KEY",
       "T3N_API_KEY_SPIKE",

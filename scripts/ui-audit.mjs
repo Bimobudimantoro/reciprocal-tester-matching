@@ -75,10 +75,17 @@ async function designChecks(label) {
     const seal = document.querySelector(".seal-watermark");
     const visual = document.querySelector(".hero-visual");
     let sealWithin = null;
+    let sealTextClear = null;
+    let sealTextInside = null;
     if (seal && visual) {
       const s = seal.getBoundingClientRect();
       const v = visual.getBoundingClientRect();
       sealWithin = s.left >= v.left - 1 && s.right <= v.right + 1 && s.top >= v.top - 1 && s.bottom <= v.bottom + 1;
+      const textRects = [...seal.querySelectorAll("text")].map((t) => t.getBoundingClientRect());
+      const blockerRects = [...document.querySelectorAll(".tester-file, .lock-box")].map((b) => b.getBoundingClientRect());
+      const overlaps = (a, b) => a.width > 0 && b.width > 0 && a.left < b.right - 1 && a.right > b.left + 1 && a.top < b.bottom - 1 && a.bottom > b.top + 1;
+      sealTextClear = textRects.length >= 2 && textRects.every((r) => blockerRects.every((b) => !overlaps(r, b)));
+      sealTextInside = textRects.every((r) => r.left >= v.left - 1 && r.right <= v.right + 1 && r.top >= v.top - 1 && r.bottom <= v.bottom + 1);
     }
     return {
       tester_files: files.length,
@@ -86,6 +93,8 @@ async function designChecks(label) {
       reciprocal_arrow_svg: Boolean(document.querySelector(".reciprocal-svg")),
       seal_present: Boolean(seal),
       seal_within_visual: sealWithin,
+      seal_text_clear_of_files: sealTextClear,
+      seal_text_inside_visual: sealTextInside,
       dossier_labels: [...document.querySelectorAll(".dossier-strip .meta-label")].map((e) => e.textContent.trim()),
       hero_headline: document.querySelector("#hero-title")?.textContent?.trim().replace(/\s+/g, " ") || "",
     };
@@ -111,6 +120,7 @@ try {
   });
   await page.setViewportSize(mobile);
   await page.waitForTimeout(150);
+  out.checks.landing_design_mobile = await designChecks("landing-mobile");
   await measure("landing_mobile");
   await shot("landing-mobile", "page");
 
@@ -174,9 +184,9 @@ try {
   out.checks.zero_overflow = Object.entries(out.measurements).every(([, m]) => m.overflowPx === 0);
   out.checks.buttons_min_44 = Object.entries(out.measurements).every(([, m]) => m.buttons.below44 === 0);
   out.checks.no_console_errors = out.console_errors.length === 0;
-  out.checks.hero_two_files_and_redaction = out.checks.landing_design.tester_files === 2 && out.checks.landing_design.redaction_bars >= 4 && out.checks.landing_design.reciprocal_arrow_svg === true && out.checks.landing_design.seal_present === true && out.checks.landing_design.seal_within_visual === true;
+  out.checks.hero_two_files_and_redaction = out.checks.landing_design.tester_files === 2 && out.checks.landing_design.redaction_bars >= 4 && out.checks.landing_design.reciprocal_arrow_svg === true && out.checks.landing_design.seal_present === true && out.checks.landing_design.seal_within_visual === true && out.checks.landing_design.seal_text_clear_of_files === true && out.checks.landing_design.seal_text_inside_visual === true;
   out.checks.dossier_required_labels = ["CASE", "STATUS", "NETWORK", "CONTRACT", "EXTERNAL TESTERS"].every((l) => out.checks.landing_design.dossier_labels.includes(l));
-  out.checks.all_ok = out.checks.key_input_cleared === true && out.checks.stamps_only_real_and_allowed === true && out.checks.landing_no_stamps === true && out.checks.zero_overflow === true && out.checks.buttons_min_44 === true && out.checks.no_console_errors === true && out.checks.hero_two_files_and_redaction === true && out.checks.dossier_required_labels === true && out.checks.focus_visible?.ok === true;
+  out.checks.all_ok = out.checks.key_input_cleared === true && out.checks.stamps_only_real_and_allowed === true && out.checks.landing_no_stamps === true && out.checks.zero_overflow === true && out.checks.buttons_min_44 === true && out.checks.no_console_errors === true && out.checks.hero_two_files_and_redaction === true && out.checks.dossier_required_labels === true && out.checks.focus_visible?.ok === true && out.checks.landing_design_mobile?.seal_text_clear_of_files === true && out.checks.landing_design_mobile?.seal_text_inside_visual === true;
 } catch (e) {
   out.fatal = String(e?.stack || e).slice(0, 1200);
   console.error("FATAL", String(e?.message || e).slice(0, 400));

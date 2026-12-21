@@ -23,7 +23,11 @@ Agent builders swap real testing with peers without exposing contact details or 
 
 The browser SDK cannot call the testnet node directly because `/api/trust-manifest` and `/status` do not send CORS headers. This app uses a same-origin proxy. The proxy never logs, never stores credentials, and never inspects request bodies.
 
-Auth uses the official T3N claim-page developer key. The key is entered in a password field, kept only in the browser tab's memory, cleared from the input after connect, used only inside browser WASM signing, and never stored in localStorage/sessionStorage, logged, or sent to this app's server.
+Auth uses the official T3N claim-page developer key (`https://www.terminal3.io/claim-page`). The key is entered in a password field, validated locally in the browser (`0x` + 64 hex characters) before any status change or network request, kept only in the browser tab's memory, cleared from the input after both success and failure, used only inside browser WASM signing, and never stored in localStorage/sessionStorage, logged, or sent to this app's server.
+
+The same-origin `/t3n/*` proxy receives only the browser SDK's transport/RPC requests (signed in browser WASM) and never receives the developer key. A wrong key format is rejected locally with zero network calls. Connect errors are classified into distinct friendly messages (wrong format, network failure, auth rejected); raw SDK errors are scrubbed of key material, fragments, length, and hashes before display or log. `scripts/key-security-test.mjs` proves this with synthetic fake canary keys: canary values never appear in error DOM, URL, localStorage, sessionStorage, network payloads to this server, console, `window.__appEvents`, or server logs.
+
+Phase 2.2 also fixed clipped hero seal text (seal text stays clear of tester files and inside the hero visual on desktop and mobile), shows dashboard `LAST UPDATED` from `generated_at`, and rounds cost ledger values to 2 decimals while raw JSON keeps full precision.
 
 Official references checked:
 
@@ -74,6 +78,9 @@ node --env-file=.env --env-file=.env.spike scripts/render-check.mjs
 # UI presentation audit (desktop + mobile screenshots, overflow, console, focus, touch targets)
 node --env-file=.env.spike scripts/ui-audit.mjs
 
+# Key-security + fake-canary audit (local only, synthetic keys, no credits)
+node scripts/key-security-test.mjs
+
 # Local acceptance checks over evidence + secret scan (no credits spent)
 node --env-file=.env --env-file=.env.spike scripts/verify-evidence.mjs
 
@@ -93,6 +100,7 @@ Browser e2e requires Playwright (the local harness used `/tmp/opencode/browser-t
 - `evidence/dashboard-ui-check.json` — local browser check of landing, dashboard, storage and same-origin requests.
 - `evidence/ui-audit.json` + `evidence/screenshots/*.png` — desktop (1440×900) and mobile (390×844) screenshots for landing, profile form, dashboard ledger, and match state; zero horizontal overflow, zero console errors, min button height 44px, visible focus, real-only status stamps.
 - `evidence/render-readiness.json` — Render config checks, server env audit (only `PORT`, `HOST`), hosted bind `0.0.0.0` when `PORT` set, local bind `127.0.0.1`, `/healthz` 200 no-secret, `/.env` 404, honest static dashboard unchanged after restart.
+- `evidence/key-security-test.json` — Phase 2.2 key-security and fake-canary checks: local format gate with zero network, friendly format/network/auth errors, live region + `aria-invalid`, field cleared on success/failure, typing clears old errors, SDK error scrubber (key, prefix, suffix, length, hash redacted), canary absent from DOM/URL/storage/network/console/events/server logs. Synthetic keys only; no canary values stored in evidence.
 - `evidence/live-ui-check.json` — same check through the public quick-tunnel URL.
 - `evidence/live-deployment.json` — live URL and endpoint checks.
 - `evidence/cost-projection.json` — measured cost summary and 25-DID projection.
