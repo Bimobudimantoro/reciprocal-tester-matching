@@ -1,0 +1,16 @@
+# Render Blueprint — free Web Service, no secrets required.
+# Bimo creates the service from the Render dashboard (or Blueprint) after Jono gates the zip.
+services:
+  - type: web
+    name: reciprocal-tester-matching
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build:web
+    startCommand: node server.mjs
+    healthCheckPath: /healthz
+    autoDeploy: false
+    envVars:
+      - key: NODE_VERSION
+        value: 22.7.5
+      - key: HOST
+        value: 0.0.0.0

@@ -1,0 +1,457 @@
+{
+  "stamp_start": "2026-12-21T14:17:22.618Z",
+  "base_url": "http://127.0.0.1:8787",
+  "network": "testnet",
+  "contract": "z:761ddd841b74b45e4d44cb31bf470e813b604f77:tester",
+  "contract_version": "0.2.0",
+  "agent_did": "did:t3n:a452b8ca31565c3a286c011b74e4c55ae3f2a1d8",
+  "identities": {
+    "a_controlled": {
+      "did": "did:t3n:aa707872b96791270e4fbf24aa7f7445a9dcebd1",
+      "role": "controlled_excluded_from_traction"
+    },
+    "b_tenant": {
+      "did": "did:t3n:761ddd841b74b45e4d44cb31bf470e813b604f77",
+      "role": "tenant_internal_excluded_from_traction"
+    }
+  },
+  "balances": {
+    "start": {
+      "controlled": 19419105050,
+      "tenant": 14141585957
+    }
+  },
+  "steps": [
+    {
+      "label": "connect_auth_controlled",
+      "actor": "controlled",
+      "ok": true,
+      "event": {
+        "fn": "connect",
+        "ok": true,
+        "data": {
+          "did": "did:t3n:aa707872b96791270e4fbf24aa7f7445a9dcebd1",
+          "version": "0.2.0"
+        }
+      }
+    },
+    {
+      "label": "connect_auth_tenant",
+      "actor": "tenant",
+      "ok": true,
+      "event": {
+        "fn": "connect",
+        "ok": true,
+        "data": {
+          "did": "did:t3n:761ddd841b74b45e4d44cb31bf470e813b604f77",
+          "version": "0.2.0"
+        }
+      }
+    },
+    {
+      "label": "store_profile_a",
+      "actor": "controlled",
+      "before_base": 19419105050,
+      "after_base": 19208891922,
+      "delta_base": -210213128,
+      "ok": true,
+      "event": {
+        "at": "2026-12-21T14:17:26.978Z",
+        "fn": "store",
+        "ok": true,
+        "data": {
+          "result": {
+            "updated_at": 1797862646,
+            "stored": true
+          },
+          "ciphertext_prefix": "v1.mWvACn2bD",
+          "ciphertext_length": 130
+        }
+      }
+    },
+    {
+      "label": "store_profile_b_nonmatch",
+      "actor": "tenant",
+      "before_base": 14141585957,
+      "after_base": 13931263333,
+      "delta_base": -210322624,
+      "ok": true,
+      "event": {
+        "at": "2026-12-21T14:17:27.547Z",
+        "fn": "store",
+        "ok": true,
+        "data": {
+          "result": {
+            "updated_at": 1797862647,
+            "stored": true
+          },
+          "ciphertext_prefix": "v1.5iEXMvBx9",
+          "ciphertext_length": 125
+        }
+      }
+    },
+    {
+      "label": "list_testers_a",
+      "actor": "controlled",
+      "before_base": 19208891922,
+      "after_base": 19208891922,
+      "delta_base": 0,
+      "ok": true,
+      "event": {
+        "at": "2026-12-21T14:17:28.078Z",
+        "fn": "list_testers",
+        "ok": true,
+        "data": {
+          "count": 2,
+          "testers": [
+            "did:t3n:761ddd841b74b45e4d44cb31bf470e813b604f77",
+            "did:t3n:aa707872b96791270e4fbf24aa7f7445a9dcebd1"
+          ]
+        }
+      }
+    },
+    {
+      "label": "match_check_nonmatch",
+      "actor": "controlled",
+      "before_base": 19208891922,
+      "after_base": 18958686568,
+      "delta_base": -250205354,
+      "ok": true,
+      "event": {
+        "at": "2026-12-21T14:17:28.677Z",
+        "fn": "match_check",
+        "ok": true,
+        "data": {
+          "candidate_did": "did:t3n:761ddd841b74b45e4d44cb31bf470e813b604f77",
+          "result": {
+            "matched": false
+          }
+        }
+      }
+    },
+    {
+      "label": "match_check_cooldown_negative",
+      "actor": "controlled",
+      "before_base": 18958686568,
+      "after_base": 18958686568,
+      "delta_base": 0,
+      "ok": false,
+      "event": {
+        "at": "2026-12-21T14:17:29.188Z",
+        "fn": "match_check",
+        "ok": false,
+        "data": {
+          "candidate_did": "did:t3n:761ddd841b74b45e4d44cb31bf470e813b604f77",
+          "error": "RpcError: RPC Error: contract error: cooldown: wait 299 seconds before checking this candidate again [4f6690e5-58f3-4c0f-8992-0cd3af9caf90]"
+        }
+      }
+    },
+    {
+      "label": "store_profile_b_match",
+      "actor": "tenant",
+      "before_base": 13931263333,
+      "after_base": 13751103001,
+      "delta_base": -180160332,
+      "ok": true,
+      "event": {
+        "at": "2026-12-21T14:17:29.628Z",
+        "fn": "store",
+        "ok": true,
+        "data": {
+          "result": {
+            "updated_at": 1797862649,
+            "stored": true
+          },
+          "ciphertext_prefix": "v1.ldcdHVz2K",
+          "ciphertext_length": 125
+        }
+      }
+    },
+    {
+      "label": "list_testers_b",
+      "actor": "tenant",
+      "before_base": 13751103001,
+      "after_base": 13751103001,
+      "delta_base": 0,
+      "ok": true,
+      "event": {
+        "at": "2026-12-21T14:17:29.980Z",
+        "fn": "list_testers",
+        "ok": true,
+        "data": {
+          "count": 2,
+          "testers": [
+            "did:t3n:761ddd841b74b45e4d44cb31bf470e813b604f77",
+            "did:t3n:aa707872b96791270e4fbf24aa7f7445a9dcebd1"
+          ]
+        }
+      }
+    },
+    {
+      "label": "match_check_reciprocal_match",
+      "actor": "tenant",
+      "before_base": 13751103001,
+      "after_base": 13410810041,
+      "delta_base": -340292960,
+      "ok": true,
+      "event": {
+        "at": "2026-12-21T14:17:30.321Z",
+        "fn": "match_check",
+        "ok": true,
+        "data": {
+          "candidate_did": "did:t3n:aa707872b96791270e4fbf24aa7f7445a9dcebd1",
+          "result": {
+            "both_consented": false,
+            "completed": false,
+            "you_consented": false,
+            "match_id": "761ddd841b74b45e4d44cb31bf470e813b604f77:aa707872b96791270e4fbf24aa7f7445a9dcebd1",
+            "matched": true,
+            "peer_availability": [
+              "weekdays",
+              "evenings"
+            ],
+            "peer_category": "support-agent",
+            "peer_contact_public_key": "{\"kty\":\"EC\",\"crv\":\"P-256\",\"x\":\"5yrNIqW4Y6hGi4d6jJOCmDLaVa-XmvyEem3W6JKq3lc\",\"y\":\"WbNvjxLd_GMop4fSiqNCf0n6tAeqBgRsC1h1PmEU-fs\"}",
+            "peer_demo_url": "https://demo.example.invalid/controlled-triage",
+            "peer_did": "did:t3n:aa707872b96791270e4fbf24aa7f7445a9dcebd1",
+            "peer_feedback_tags": [
+              "tool-use",
+              "latency"
+            ],
+            "peer_languages": [
+              "en",
+              "id"
+            ],
+            "peer_skill_tags": [
+              "eval-design",
+              "security-review"
+            ],
+            "peer_timezone_bucket": "UTC+7"
+          }
+        }
+      }
+    },
+    {
+      "label": "refresh_matches_controlled",
+      "actor": "controlled",
+      "before_base": 18958686568,
+      "after_base": 18958686568,
+      "delta_base": 0,
+      "ok": true,
+      "event": {
+        "at": "2026-12-21T14:17:30.877Z",
+        "fn": "my_matches",
+        "ok": true,
+        "data": {
+          "count": 1,
+          "matches": [
+            {
+              "both_consented": false,
+              "completed": false,
+              "completed_at": 0,
+              "created_at": 1797862650,
+              "match_id": "761ddd841b74b45e4d44cb31bf470e813b604f77:aa707872b96791270e4fbf24aa7f7445a9dcebd1",
+              "peer_attested": false,
+              "peer_consented": false,
+              "peer_contact_public_key": "{\"kty\":\"EC\",\"crv\":\"P-256\",\"x\":\"FLPFWPKCRif5OrDFQ4a4WG3oE-4pF4kCgTy42YbaJ9Q\",\"y\":\"ZQ4SFhH0Jm9iGxFqubCkJCRZ1E_9QmMbGNU7-bme11I\"}",
+              "peer_did": "did:t3n:761ddd841b74b45e4d44cb31bf470e813b604f77",
+              "share_ready": false,
+              "you_attested": false,
+              "you_consented": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "refresh_matches_tenant",
+      "actor": "tenant",
+      "before_base": 13410810041,
+      "after_base": 13410810041,
+      "delta_base": 0,
+      "ok": true,
+      "event": {
+        "at": "2026-12-21T14:17:31.108Z",
+        "fn": "my_matches",
+        "ok": true,
+        "data": {
+          "count": 1,
+          "matches": [
+            {
+              "both_consented": false,
+              "completed": false,
+              "completed_at": 0,
+              "created_at": 1797862650,
+              "match_id": "761ddd841b74b45e4d44cb31bf470e813b604f77:aa707872b96791270e4fbf24aa7f7445a9dcebd1",
+              "peer_attested": false,
+              "peer_consented": false,
+              "peer_contact_public_key": "{\"kty\":\"EC\",\"crv\":\"P-256\",\"x\":\"5yrNIqW4Y6hGi4d6jJOCmDLaVa-XmvyEem3W6JKq3lc\",\"y\":\"WbNvjxLd_GMop4fSiqNCf0n6tAeqBgRsC1h1PmEU-fs\"}",
+              "peer_did": "did:t3n:aa707872b96791270e4fbf24aa7f7445a9dcebd1",
+              "share_ready": false,
+              "you_attested": false,
+              "you_consented": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "grant_agent_match_check_7d",
+      "actor": "tenant",
+      "before_base": 13410810041,
+      "after_base": 13029637828,
+      "delta_base": -381172213,
+      "ok": true,
+      "event": {
+        "at": "2026-12-21T14:17:31.899Z",
+        "fn": "grant",
+        "ok": true,
+        "data": {
+          "grant": {
+            "grantee": "did:t3n:a452b8ca31565c3a286c011b74e4c55ae3f2a1d8",
+            "contract_id": "z:761ddd841b74b45e4d44cb31bf470e813b604f77:tester",
+            "function": "match_check",
+            "scopes": [],
+            "allowed_hosts": [],
+            "window": {
+              "valid_from_secs": 1797862651,
+              "valid_until_secs": 1798467451
+            }
+          },
+          "result": {
+            "preservedRows": [
+              "did:t3n:a452b8ca31565c3a286c011b74e4c55ae3f2a1d8 → z:761ddd841b74b45e4d44cb31bf470e813b604f77:vault (check)",
+              "did:t3n:acc86373c6e14e4c664e91122af9449ba47666ac → tee:user/contracts (get-profile)",
+              "did:t3n:acc86373c6e14e4c664e91122af9449ba47666ac → tee:user/contracts (get-profile-fields-name-only)"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "label": "revoke_agent_grant",
+      "actor": "tenant",
+      "before_base": 13029637828,
+      "after_base": 12939350682,
+      "delta_base": -90287146,
+      "ok": true,
+      "event": {
+        "at": "2026-12-21T14:17:32.408Z",
+        "fn": "revoke",
+        "ok": true,
+        "data": {
+          "grantee": "did:t3n:a452b8ca31565c3a286c011b74e4c55ae3f2a1d8",
+          "contract_id": "z:761ddd841b74b45e4d44cb31bf470e813b604f77:tester"
+        }
+      }
+    }
+  ],
+  "negatives": [
+    {
+      "label": "agent_match_check_no_grant",
+      "function": "match_check",
+      "member_did": "did:t3n:761ddd841b74b45e4d44cb31bf470e813b604f77",
+      "allowed": false,
+      "error": {
+        "name": "InvokeError",
+        "message": "invoke request failed: server returned HTTP 403",
+        "status": 403
+      }
+    },
+    {
+      "label": "agent_match_check_with_grant_no_topup",
+      "function": "match_check",
+      "member_did": "did:t3n:761ddd841b74b45e4d44cb31bf470e813b604f77",
+      "allowed": false,
+      "error": {
+        "name": "InvokeError",
+        "message": "invoke request failed: server returned HTTP 403",
+        "status": 403,
+        "reason": "insufficient_credit"
+      }
+    },
+    {
+      "label": "agent_match_check_with_grant_no_topup",
+      "function": "match_check",
+      "member_did": "did:t3n:761ddd841b74b45e4d44cb31bf470e813b604f77",
+      "allowed": false,
+      "error": {
+        "name": "InvokeError",
+        "message": "invoke request failed: server returned HTTP 403",
+        "status": 403,
+        "reason": "insufficient_credit"
+      }
+    },
+    {
+      "label": "agent_store_not_granted",
+      "function": "store",
+      "member_did": "did:t3n:761ddd841b74b45e4d44cb31bf470e813b604f77",
+      "allowed": false,
+      "error": {
+        "name": "InvokeError",
+        "message": "invoke request failed: server returned HTTP 429",
+        "status": 429,
+        "reason": "rate_limited"
+      }
+    },
+    {
+      "label": "agent_match_check_after_revoke",
+      "function": "match_check",
+      "member_did": "did:t3n:761ddd841b74b45e4d44cb31bf470e813b604f77",
+      "allowed": false,
+      "error": {
+        "name": "InvokeError",
+        "message": "invoke request failed: server returned HTTP 429",
+        "status": 429,
+        "reason": "rate_limited"
+      }
+    }
+  ],
+  "owner_read": {},
+  "assertions": {
+    "non_match_no_peer_data": true,
+    "cooldown_enforced": true,
+    "reciprocal_match": true,
+    "peer_public_key_in_match_check": true,
+    "peer_public_key_in_my_matches": true,
+    "grant_exactly_match_check_7d": true,
+    "agent_store_denied": true,
+    "revoke_denies_agent": true
+  },
+  "console_errors": [
+    {
+      "page": "A",
+      "text": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "page": "A",
+      "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    }
+  ],
+  "match_id": "761ddd841b74b45e4d44cb31bf470e813b604f77:aa707872b96791270e4fbf24aa7f7445a9dcebd1",
+  "grant_status_after_grant": {
+    "contract": "z:761ddd841b74b45e4d44cb31bf470e813b604f77:tester",
+    "agent": "did:t3n:a452b8ca31565c3a286c011b74e4c55ae3f2a1d8",
+    "grants": [
+      {
+        "grantee": "did:t3n:a452b8ca31565c3a286c011b74e4c55ae3f2a1d8",
+        "contract_id": "z:761ddd841b74b45e4d44cb31bf470e813b604f77:tester",
+        "function": "match_check",
+        "scopes": [],
+        "window": {
+          "valid_from_secs": 1797862651,
+          "valid_until_secs": 1798467451
+        }
+      }
+    ],
+    "has_match_check_grant": true
+  },
+  "grant_status_after_revoke": {
+    "contract": "z:761ddd841b74b45e4d44cb31bf470e813b604f77:tester",
+    "agent": "did:t3n:a452b8ca31565c3a286c011b74e4c55ae3f2a1d8",
+    "grants": [],
+    "has_match_check_grant": false
+  },
+  "fatal": "page.waitForFunction: Timeout 90000ms exceeded.\n    at waitNewEvent (/home/bimo/terminal3-build-scale/my-t3n-app/scripts/ui-e2e.mjs:64:14)\n    at step (/home/bimo/terminal3-build-scale/my-t3n-app/scripts/ui-e2e.mjs:84:9)\n    at async file:///home/bimo/terminal3-build-scale/my-t3n-app/scripts/ui-e2e.mjs:227:21",
+  "stamp_end": "2026-12-21T14:19:02.772Z"
+}

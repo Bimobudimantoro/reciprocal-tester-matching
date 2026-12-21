@@ -1,0 +1,33 @@
+{
+  "stamp_start": "2026-12-21T13:35:35.091Z UTC | 21/12/2026 20:35:35 WIB",
+  "tenant_did": "did:t3n:761ddd841b74b45e4d44cb31bf470e813b604f77",
+  "org_did": "did:t3n:acc86373c6e14e4c664e91122af9449ba47666ac",
+  "agent_did": "did:t3n:a452b8ca31565c3a286c011b74e4c55ae3f2a1d8",
+  "contract_name": "z:761ddd841b74b45e4d44cb31bf470e813b604f77:tester",
+  "version": "0.1.0",
+  "map_tail": "tester_v1",
+  "steps": [
+    {
+      "name": "contract.register",
+      "before_base": 17142157047,
+      "after_base": 15752013096,
+      "delta_base": -1390143951,
+      "result": {
+        "name": "z:761ddd841b74b45e4d44cb31bf470e813b604f77:tester",
+        "contract_id": 1343
+      }
+    },
+    {
+      "name": "map.create",
+      "before_base": 15752013096,
+      "after_base": 15591877379,
+      "delta_base": -160135717,
+      "result": {
+        "map_name": "z:761ddd841b74b45e4d44cb31bf470e813b604f77:tester_v1"
+      }
+    }
+  ],
+  "contract_id": 1343,
+  "contract_version": "0.1.0",
+  "stamp_end": "2026-12-21T13:35:36.562Z UTC | 21/12/2026 20:35:36 WIB"
+}

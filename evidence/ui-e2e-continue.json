@@ -1,0 +1,471 @@
+{
+  "stamp_start": "2026-12-21T14:22:52.099Z",
+  "base_url": "http://127.0.0.1:8787",
+  "network": "testnet",
+  "contract": "z:761ddd841b74b45e4d44cb31bf470e813b604f77:tester",
+  "contract_version": "0.2.0",
+  "agent_did": "did:t3n:a452b8ca31565c3a286c011b74e4c55ae3f2a1d8",
+  "match_id": "761ddd841b74b45e4d44cb31bf470e813b604f77:aa707872b96791270e4fbf24aa7f7445a9dcebd1",
+  "identities": {
+    "a_controlled": {
+      "did": "did:t3n:aa707872b96791270e4fbf24aa7f7445a9dcebd1",
+      "role": "controlled_excluded_from_traction"
+    },
+    "b_tenant": {
+      "did": "did:t3n:761ddd841b74b45e4d44cb31bf470e813b604f77",
+      "role": "tenant_internal_excluded_from_traction"
+    }
+  },
+  "balances": {
+    "continue_start": {
+      "controlled": 18007190800,
+      "tenant": 12357540189
+    }
+  },
+  "steps": [
+    {
+      "label": "grant_agent_match_check_7d",
+      "actor": "tenant",
+      "before_base": 12357540189,
+      "after_base": 12026317434,
+      "delta_base": -331222755,
+      "ok": true,
+      "event": {
+        "at": "2026-12-21T14:23:05.484Z",
+        "fn": "grant",
+        "ok": true,
+        "data": {
+          "grant": {
+            "grantee": "did:t3n:a452b8ca31565c3a286c011b74e4c55ae3f2a1d8",
+            "contract_id": "z:761ddd841b74b45e4d44cb31bf470e813b604f77:tester",
+            "function": "match_check",
+            "scopes": [],
+            "allowed_hosts": [],
+            "window": {
+              "valid_from_secs": 1797862983,
+              "valid_until_secs": 1798467783
+            }
+          },
+          "result": {
+            "preservedRows": [
+              "did:t3n:a452b8ca31565c3a286c011b74e4c55ae3f2a1d8 → z:761ddd841b74b45e4d44cb31bf470e813b604f77:vault (check)",
+              "did:t3n:acc86373c6e14e4c664e91122af9449ba47666ac → tee:user/contracts (get-profile)",
+              "did:t3n:acc86373c6e14e4c664e91122af9449ba47666ac → tee:user/contracts (get-profile-fields-name-only)"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "label": "revoke_agent_grant",
+      "actor": "tenant",
+      "before_base": 12026317434,
+      "after_base": 11936030288,
+      "delta_base": -90287146,
+      "ok": true,
+      "event": {
+        "at": "2026-12-21T14:23:22.975Z",
+        "fn": "revoke",
+        "ok": true,
+        "data": {
+          "grantee": "did:t3n:a452b8ca31565c3a286c011b74e4c55ae3f2a1d8",
+          "contract_id": "z:761ddd841b74b45e4d44cb31bf470e813b604f77:tester"
+        }
+      }
+    },
+    {
+      "label": "refresh_matches_controlled",
+      "actor": "controlled",
+      "before_base": 18007190800,
+      "after_base": 18007190800,
+      "delta_base": 0,
+      "ok": true,
+      "event": {
+        "at": "2026-12-21T14:23:31.875Z",
+        "fn": "my_matches",
+        "ok": true,
+        "data": {
+          "count": 1,
+          "matches": [
+            {
+              "both_consented": false,
+              "completed": false,
+              "completed_at": 0,
+              "created_at": 1797862650,
+              "match_id": "761ddd841b74b45e4d44cb31bf470e813b604f77:aa707872b96791270e4fbf24aa7f7445a9dcebd1",
+              "peer_attested": false,
+              "peer_consented": false,
+              "peer_contact_public_key": "{\"kty\":\"EC\",\"crv\":\"P-256\",\"x\":\"FLPFWPKCRif5OrDFQ4a4WG3oE-4pF4kCgTy42YbaJ9Q\",\"y\":\"ZQ4SFhH0Jm9iGxFqubCkJCRZ1E_9QmMbGNU7-bme11I\"}",
+              "peer_did": "did:t3n:761ddd841b74b45e4d44cb31bf470e813b604f77",
+              "share_ready": false,
+              "you_attested": false,
+              "you_consented": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "refresh_matches_tenant",
+      "actor": "tenant",
+      "before_base": 11936030288,
+      "after_base": 11936030288,
+      "delta_base": 0,
+      "ok": true,
+      "event": {
+        "at": "2026-12-21T14:23:32.275Z",
+        "fn": "my_matches",
+        "ok": true,
+        "data": {
+          "count": 1,
+          "matches": [
+            {
+              "both_consented": false,
+              "completed": false,
+              "completed_at": 0,
+              "created_at": 1797862650,
+              "match_id": "761ddd841b74b45e4d44cb31bf470e813b604f77:aa707872b96791270e4fbf24aa7f7445a9dcebd1",
+              "peer_attested": false,
+              "peer_consented": true,
+              "peer_contact_public_key": "{\"kty\":\"EC\",\"crv\":\"P-256\",\"x\":\"5yrNIqW4Y6hGi4d6jJOCmDLaVa-XmvyEem3W6JKq3lc\",\"y\":\"WbNvjxLd_GMop4fSiqNCf0n6tAeqBgRsC1h1PmEU-fs\"}",
+              "peer_did": "did:t3n:aa707872b96791270e4fbf24aa7f7445a9dcebd1",
+              "share_ready": false,
+              "you_attested": false,
+              "you_consented": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "reveal_before_consent_negative",
+      "actor": "controlled",
+      "before_base": 18007190800,
+      "after_base": 17776775670,
+      "delta_base": -230415130,
+      "ok": true,
+      "event": {
+        "at": "2026-12-21T14:23:32.675Z",
+        "fn": "get_share",
+        "ok": true,
+        "data": {
+          "match_id": "761ddd841b74b45e4d44cb31bf470e813b604f77:aa707872b96791270e4fbf24aa7f7445a9dcebd1",
+          "result": {
+            "available": false
+          }
+        }
+      }
+    },
+    {
+      "label": "consent_a_one_sided",
+      "actor": "controlled",
+      "before_base": 17776775670,
+      "after_base": 17586566962,
+      "delta_base": -190208708,
+      "ok": true,
+      "event": {
+        "at": "2026-12-21T14:23:33.476Z",
+        "fn": "consent",
+        "ok": true,
+        "data": {
+          "match_id": "761ddd841b74b45e4d44cb31bf470e813b604f77:aa707872b96791270e4fbf24aa7f7445a9dcebd1",
+          "result": {
+            "both_consented": false,
+            "you_consented": true,
+            "match_id": "761ddd841b74b45e4d44cb31bf470e813b604f77:aa707872b96791270e4fbf24aa7f7445a9dcebd1"
+          }
+        }
+      }
+    },
+    {
+      "label": "refresh_matches_tenant",
+      "actor": "tenant",
+      "before_base": 11936030288,
+      "after_base": 11936030288,
+      "delta_base": 0,
+      "ok": true,
+      "event": {
+        "at": "2026-12-21T14:23:34.075Z",
+        "fn": "my_matches",
+        "ok": true,
+        "data": {
+          "count": 1,
+          "matches": [
+            {
+              "both_consented": false,
+              "completed": false,
+              "completed_at": 0,
+              "created_at": 1797862650,
+              "match_id": "761ddd841b74b45e4d44cb31bf470e813b604f77:aa707872b96791270e4fbf24aa7f7445a9dcebd1",
+              "peer_attested": false,
+              "peer_consented": true,
+              "peer_contact_public_key": "{\"kty\":\"EC\",\"crv\":\"P-256\",\"x\":\"5yrNIqW4Y6hGi4d6jJOCmDLaVa-XmvyEem3W6JKq3lc\",\"y\":\"WbNvjxLd_GMop4fSiqNCf0n6tAeqBgRsC1h1PmEU-fs\"}",
+              "peer_did": "did:t3n:aa707872b96791270e4fbf24aa7f7445a9dcebd1",
+              "share_ready": false,
+              "you_attested": false,
+              "you_consented": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "share_b_before_mutual_consent_negative",
+      "actor": "tenant",
+      "before_base": 11936030288,
+      "after_base": 11936030288,
+      "delta_base": 0,
+      "ok": false,
+      "event": {
+        "at": "2026-12-21T14:23:34.374Z",
+        "fn": "share_contact",
+        "ok": false,
+        "data": {
+          "match_id": "761ddd841b74b45e4d44cb31bf470e813b604f77:aa707872b96791270e4fbf24aa7f7445a9dcebd1",
+          "error": "RpcError: RPC Error: contract error: both parties must explicitly consent before contact share [b8d4b1cb-103b-43ce-a2c8-03ba770faa99]"
+        }
+      }
+    },
+    {
+      "label": "attest_a_one_sided",
+      "actor": "controlled",
+      "before_base": 17586566962,
+      "after_base": 17386353913,
+      "delta_base": -200213049,
+      "ok": true,
+      "event": {
+        "at": "2026-12-21T14:23:34.976Z",
+        "fn": "attest",
+        "ok": true,
+        "data": {
+          "match_id": "761ddd841b74b45e4d44cb31bf470e813b604f77:aa707872b96791270e4fbf24aa7f7445a9dcebd1",
+          "result": {
+            "attestations": 1,
+            "completed": false,
+            "completed_at": 0,
+            "you_attested": true,
+            "match_id": "761ddd841b74b45e4d44cb31bf470e813b604f77:aa707872b96791270e4fbf24aa7f7445a9dcebd1"
+          }
+        }
+      }
+    },
+    {
+      "label": "attest_a_duplicate_idempotent",
+      "actor": "controlled",
+      "before_base": 17386353913,
+      "after_base": 17186138873,
+      "delta_base": -200215040,
+      "ok": true,
+      "event": {
+        "at": "2026-12-21T14:23:35.774Z",
+        "fn": "attest",
+        "ok": true,
+        "data": {
+          "match_id": "761ddd841b74b45e4d44cb31bf470e813b604f77:aa707872b96791270e4fbf24aa7f7445a9dcebd1",
+          "result": {
+            "attestations": 1,
+            "completed": false,
+            "completed_at": 0,
+            "you_attested": true,
+            "match_id": "761ddd841b74b45e4d44cb31bf470e813b604f77:aa707872b96791270e4fbf24aa7f7445a9dcebd1"
+          }
+        }
+      }
+    },
+    {
+      "label": "consent_b_second",
+      "actor": "tenant",
+      "before_base": 11936030288,
+      "after_base": 11665666331,
+      "delta_base": -270363957,
+      "ok": true,
+      "event": {
+        "at": "2026-12-21T14:23:36.575Z",
+        "fn": "consent",
+        "ok": true,
+        "data": {
+          "match_id": "761ddd841b74b45e4d44cb31bf470e813b604f77:aa707872b96791270e4fbf24aa7f7445a9dcebd1",
+          "result": {
+            "both_consented": true,
+            "you_consented": true,
+            "match_id": "761ddd841b74b45e4d44cb31bf470e813b604f77:aa707872b96791270e4fbf24aa7f7445a9dcebd1"
+          }
+        }
+      }
+    },
+    {
+      "label": "refresh_matches_tenant",
+      "actor": "tenant",
+      "before_base": 11665666331,
+      "after_base": 11665666331,
+      "delta_base": 0,
+      "ok": true,
+      "event": {
+        "at": "2026-12-21T14:23:37.176Z",
+        "fn": "my_matches",
+        "ok": true,
+        "data": {
+          "count": 1,
+          "matches": [
+            {
+              "both_consented": true,
+              "completed": false,
+              "completed_at": 0,
+              "created_at": 1797862650,
+              "match_id": "761ddd841b74b45e4d44cb31bf470e813b604f77:aa707872b96791270e4fbf24aa7f7445a9dcebd1",
+              "peer_attested": true,
+              "peer_consented": true,
+              "peer_contact_public_key": "{\"kty\":\"EC\",\"crv\":\"P-256\",\"x\":\"5yrNIqW4Y6hGi4d6jJOCmDLaVa-XmvyEem3W6JKq3lc\",\"y\":\"WbNvjxLd_GMop4fSiqNCf0n6tAeqBgRsC1h1PmEU-fs\"}",
+              "peer_did": "did:t3n:aa707872b96791270e4fbf24aa7f7445a9dcebd1",
+              "share_ready": false,
+              "you_attested": false,
+              "you_consented": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "share_b_encrypted_contact_for_a",
+      "actor": "tenant",
+      "before_base": 11665666331,
+      "after_base": 11335272503,
+      "delta_base": -330393828,
+      "ok": true,
+      "event": {
+        "at": "2026-12-21T14:23:37.775Z",
+        "fn": "share_contact",
+        "ok": true,
+        "data": {
+          "match_id": "761ddd841b74b45e4d44cb31bf470e813b604f77:aa707872b96791270e4fbf24aa7f7445a9dcebd1",
+          "result": {
+            "shared": true,
+            "match_id": "761ddd841b74b45e4d44cb31bf470e813b604f77:aa707872b96791270e4fbf24aa7f7445a9dcebd1",
+            "recipient_did": "did:t3n:aa707872b96791270e4fbf24aa7f7445a9dcebd1"
+          },
+          "ciphertext_prefix": "v1.g-hjd95DN",
+          "ciphertext_length": 190
+        }
+      }
+    },
+    {
+      "label": "refresh_matches_controlled",
+      "actor": "controlled",
+      "before_base": 17186138873,
+      "after_base": 17186138873,
+      "delta_base": 0,
+      "ok": false,
+      "event": {
+        "at": "2026-12-21T14:23:38.276Z",
+        "fn": "my_matches",
+        "ok": false,
+        "data": {
+          "error": "RpcError: RPC Error: Rate limit reached for fuel_per_minute. Retry later. [c9318767-d90b-4504-b5f5-fc9d77390fc9]"
+        }
+      }
+    }
+  ],
+  "negatives": [
+    {
+      "label": "agent_match_check_no_grant_initial",
+      "function": "match_check",
+      "member_did": "did:t3n:761ddd841b74b45e4d44cb31bf470e813b604f77",
+      "allowed": false,
+      "error": {
+        "name": "InvokeError",
+        "message": "invoke request failed: server returned HTTP 403",
+        "status": 403
+      }
+    },
+    {
+      "label": "agent_store_not_granted",
+      "function": "store",
+      "member_did": "did:t3n:761ddd841b74b45e4d44cb31bf470e813b604f77",
+      "allowed": false,
+      "error": {
+        "name": "InvokeError",
+        "message": "invoke request failed: server returned HTTP 403",
+        "status": 403
+      }
+    },
+    {
+      "label": "agent_match_check_with_grant_no_topup",
+      "function": "match_check",
+      "member_did": "did:t3n:761ddd841b74b45e4d44cb31bf470e813b604f77",
+      "allowed": false,
+      "error": {
+        "name": "InvokeError",
+        "message": "invoke request failed: server returned HTTP 403",
+        "status": 403,
+        "reason": "insufficient_credit"
+      }
+    },
+    {
+      "label": "agent_match_check_with_grant_no_topup",
+      "function": "match_check",
+      "member_did": "did:t3n:761ddd841b74b45e4d44cb31bf470e813b604f77",
+      "allowed": false,
+      "error": {
+        "name": "InvokeError",
+        "message": "invoke request failed: server returned HTTP 403",
+        "status": 403,
+        "reason": "insufficient_credit"
+      }
+    },
+    {
+      "label": "agent_match_check_after_revoke",
+      "function": "match_check",
+      "member_did": "did:t3n:761ddd841b74b45e4d44cb31bf470e813b604f77",
+      "allowed": false,
+      "error": {
+        "name": "InvokeError",
+        "message": "invoke request failed: server returned HTTP 403",
+        "status": 403
+      }
+    }
+  ],
+  "owner_read": {},
+  "assertions": {
+    "grant_exactly_match_check_7d": true,
+    "agent_store_denied": true,
+    "revoke_denies_agent": true,
+    "reveal_blocked_before_consent": true,
+    "share_requires_mutual_consent": true,
+    "attest_requires_two_parties_and_idempotent": true
+  },
+  "console_errors": [
+    {
+      "page": "B",
+      "text": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "page": "A",
+      "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    }
+  ],
+  "grant_status_after_grant": {
+    "contract": "z:761ddd841b74b45e4d44cb31bf470e813b604f77:tester",
+    "agent": "did:t3n:a452b8ca31565c3a286c011b74e4c55ae3f2a1d8",
+    "grants": [
+      {
+        "grantee": "did:t3n:a452b8ca31565c3a286c011b74e4c55ae3f2a1d8",
+        "contract_id": "z:761ddd841b74b45e4d44cb31bf470e813b604f77:tester",
+        "function": "match_check",
+        "scopes": [],
+        "window": {
+          "valid_from_secs": 1797862983,
+          "valid_until_secs": 1798467783
+        }
+      }
+    ],
+    "has_match_check_grant": true
+  },
+  "grant_status_after_revoke": {
+    "contract": "z:761ddd841b74b45e4d44cb31bf470e813b604f77:tester",
+    "agent": "did:t3n:a452b8ca31565c3a286c011b74e4c55ae3f2a1d8",
+    "grants": [],
+    "has_match_check_grant": false
+  },
+  "fatal": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=\"match-card\"][data-match-id=\"761ddd841b74b45e4d44cb31bf470e813b604f77:aa707872b96791270e4fbf24aa7f7445a9dcebd1\"] button[data-action=\"reveal\"]')\u001b[22m\n\n    at /home/bimo/terminal3-build-scale/my-t3n-app/scripts/ui-e2e-continue.mjs:186:109\n    at step (/home/bimo/terminal3-build-scale/my-t3n-app/scripts/ui-e2e-continue.mjs:86:9)\n    at async file:///home/bimo/terminal3-build-scale/my-t3n-app/scripts/ui-e2e-continue.mjs:186:19",
+  "stamp_end": "2026-12-21T14:24:08.490Z"
+}

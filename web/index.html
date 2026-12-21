@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070706">
+  <meta name="description" content="Confidential reciprocal tester matching for agent builders. Two sealed tester files, reciprocal match, contact revealed only after mutual match and two-party consent.">
+  <title>Reciprocal Tester Exchange — sealed contact matching</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23070706'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23f2eee3' stroke-width='1.2'/%3E%3Cpath d='M10 16h12M16 10v12M12 12l8 8M20 12l-8 8' stroke='%23ff5a36' stroke-width='1'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="masthead">
+      <div class="brand-row">
+        <div class="brand-mark" aria-label="Reciprocal Tester Exchange register">
+          <span class="brand-glyph" aria-hidden="true">RTM</span>
+          <span class="brand-name">Reciprocal Tester Exchange</span>
+        </div>
+        <div class="badge warn">TESTNET DEMO · NO REAL USERS · CONTROLLED DID EXCLUDED FROM TRACTION</div>
+      </div>
+      <div class="dossier-strip" aria-label="Exchange register metadata">
+        <div><span class="meta-label">CASE</span><strong>RTM-EXCHANGE-01</strong></div>
+        <div><span class="meta-label">STATUS</span><strong id="dossier-status">AWAITING KEY</strong></div>
+        <div><span class="meta-label">NETWORK</span><strong>T3N TESTNET</strong></div>
+        <div><span class="meta-label">CONTRACT</span><strong>tester · 1345 · v0.2.0</strong></div>
+        <div class="strip-accent"><span class="meta-label">EXTERNAL TESTERS</span><strong>0</strong></div>
+      </div>
+      <div class="cost-ledger" id="cost-ledger" data-testid="cost-ledger" aria-live="polite">
+        <span class="meta-label">COST LEDGER</span>
+        <strong id="cost-ledger-text">No paid action yet. Measured estimates sit beside each action.</strong>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">CONFIDENTIAL RECIPROCAL TESTER MATCHING / AGENT BUILDERS</p>
+          <h1 id="hero-title">Find the builder who will test your demo. <span class="hero-em">You test theirs.</span></h1>
+          <p class="lede">Two agent builders exchange real testing. Match on non-sensitive tags first. Contact stays sealed until a mutual match and explicit consent from both sides.</p>
+          <div class="hero-facts" aria-label="Exchange rules">
+            <div><span class="meta-label">01 / MATCH</span><strong>Non-sensitive tags only</strong></div>
+            <div><span class="meta-label">02 / SEAL</span><strong>Contact encrypted client-side</strong></div>
+            <div><span class="meta-label">03 / REVEAL</span><strong>Mutual match + two-party consent</strong></div>
+          </div>
+          <div class="hero-actions">
+            <a class="jump-link" href="#auth-card">Begin at Step 01</a>
+            <a class="jump-link secondary" href="#dashboard-card">Read public ledger</a>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="Two sealed tester files facing each other with reciprocal arrows. Contact stays redacted until mutual match and two-party consent.">
+          <div class="exchange-stage">
+            <svg class="seal-watermark" viewBox="0 0 240 240" role="img" aria-label="Reciprocal tester exchange seal">
+              <defs>
+                <path id="seal-top" d="M 32,120 A 88,88 0 0,1 208,120"></path>
+                <path id="seal-bottom" d="M 208,120 A 88,88 0 0,1 32,120"></path>
+              </defs>
+              <circle cx="120" cy="120" r="110" fill="none" stroke="currentColor" stroke-width="1"></circle>
+              <circle cx="120" cy="120" r="105" fill="none" stroke="currentColor" stroke-width="0.5"></circle>
+              <circle cx="120" cy="120" r="66" fill="none" stroke="currentColor" stroke-width="1"></circle>
+              <circle cx="120" cy="120" r="61" fill="none" stroke="currentColor" stroke-width="0.5"></circle>
+              <text class="seal-text" font-size="10" letter-spacing="1.8">
+                <textPath href="#seal-top" startOffset="50%" text-anchor="middle">RECIPROCAL TESTER EXCHANGE</textPath>
+              </text>
+              <text class="seal-text" font-size="9" letter-spacing="1.5">
+                <textPath href="#seal-bottom" startOffset="50%" text-anchor="middle">SEALED CONTACT · TWO-WAY CONSENT</textPath>
+              </text>
+              <path d="M84 120H156M84 120l10-6M84 120l10 6M156 120l-10-6M156 120l-10 6" fill="none" stroke="currentColor" stroke-width="1.2"></path>
+              <path d="M120 84V156M120 84l-6 10M120 84l6 10M120 156l-6-10M120 156l6-10" fill="none" stroke="currentColor" stroke-width="1.2"></path>
+            </svg>
+
+            <article class="tester-file file-a" aria-label="Sealed tester file A">
+              <div class="file-tab">TESTER FILE / A</div>
+              <div class="file-row"><span class="meta-label">ROLE</span><strong>BUILDER</strong></div>
+              <div class="file-row"><span class="meta-label">TAGS</span><strong>EVAL · LATENCY</strong></div>
+              <div class="file-row"><span class="meta-label">DEMO</span><span class="redact w-74" role="img" aria-label="redacted demo URL"></span></div>
+              <div class="file-row"><span class="meta-label">CONTACT</span><span class="redact w-88" role="img" aria-label="redacted contact"></span></div>
+              <div class="file-foot">SEALED ENVELOPE · v1.CIPHERTEXT</div>
+            </article>
+
+            <div class="exchange-arrows" aria-hidden="true">
+              <svg viewBox="0 0 140 76" class="reciprocal-svg">
+                <path d="M12 22H124M124 22l-10-6M124 22l-10 6" fill="none" stroke="currentColor" stroke-width="1.4"></path>
+                <path d="M128 54H16M16 54l10-6M16 54l10 6" fill="none" stroke="currentColor" stroke-width="1.4"></path>
+              </svg>
+              <div class="lock-box">
+                <svg class="lock-icon" viewBox="0 0 28 34" aria-hidden="true">
+                  <rect x="4" y="14" width="20" height="16" fill="none" stroke="currentColor" stroke-width="1.4"></rect>
+                  <path d="M8 14V9a6 6 0 0 1 12 0v5" fill="none" stroke="currentColor" stroke-width="1.4"></path>
+                  <path d="M14 20v5" stroke="currentColor" stroke-width="1.4"></path>
+                </svg>
+                <strong>CONTACT SEALED</strong>
+                <small>opens only on mutual match + two-party consent</small>
+              </div>
+            </div>
+
+            <article class="tester-file file-b" aria-label="Sealed tester file B">
+              <div class="file-tab">TESTER FILE / B</div>
+              <div class="file-row"><span class="meta-label">ROLE</span><strong>BUILDER</strong></div>
+              <div class="file-row"><span class="meta-label">TAGS</span><strong>SECURITY · TOOL-USE</strong></div>
+              <div class="file-row"><span class="meta-label">DEMO</span><span class="redact w-80" role="img" aria-label="redacted demo URL"></span></div>
+              <div class="file-row"><span class="meta-label">CONTACT</span><span class="redact w-92" role="img" aria-label="redacted contact"></span></div>
+              <div class="file-foot">SEALED ENVELOPE · v1.CIPHERTEXT</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="flow-map" aria-labelledby="flow-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">EXCHANGE PROCEDURE / EIGHT STEPS</p>
+            <h2 id="flow-title">From sealed file to mutual reveal.</h2>
+          </div>
+          <p class="note">Every paid action shows a measured testnet-credit estimate before the click. Actual deltas appear after the call. Testnet credits are not money.</p>
+        </div>
+        <ol class="step-index">
+          <li><span class="exhibit-no">STEP 01</span><strong>CONNECT KEY</strong><small>Developer key stays in tab memory; signs in browser WASM.</small></li>
+          <li><span class="exhibit-no">STEP 02</span><strong>SEAL PROFILE</strong><small>Non-sensitive tags on-chain; contact encrypted client-side.</small></li>
+          <li><span class="exhibit-no">STEP 03</span><strong>GRANT MATCH-CHECK</strong><small>Exactly match_check, 7 days, no extra scopes or hosts.</small></li>
+          <li><span class="exhibit-no">STEP 04</span><strong>MATCH</strong><small>Reciprocal tags only. Non-match returns no peer data.</small></li>
+          <li><span class="exhibit-no">STEP 05</span><strong>CONSENT</strong><small>Both parties must explicitly consent before sharing.</small></li>
+          <li><span class="exhibit-no">STEP 06</span><strong>REVEAL</strong><small>Decrypt peer contact locally in this browser.</small></li>
+          <li><span class="exhibit-no">STEP 07</span><strong>ATTEST</strong><small>Two-party completion; duplicate attestation is idempotent.</small></li>
+          <li><span class="exhibit-no">STEP 08</span><strong>REVOKE</strong><small>Remove the agent grant for this contract only.</small></li>
+        </ol>
+      </section>
+
+      <section id="auth-card" class="sheet" data-exhibit="01">
+        <div class="sheet-head">
+          <div>
+            <span class="exhibit-tag">STEP 01</span>
+            <h2>Connect with your T3N testnet developer key</h2>
+          </div>
+          <span class="sheet-index" aria-hidden="true">01</span>
+        </div>
+        <p class="note">Use the developer key from the official T3N claim page. The key is held only in this browser tab's memory, signs only inside browser WASM, and is never sent to this app's server, stored, logged, or put in analytics. This demo does not claim email-OTP or OIDC onboarding.</p>
+        <div class="field-row">
+          <div class="field grow">
+            <label for="key-input">Developer key (password field)</label>
+            <input id="key-input" data-testid="key-input" type="password" autocomplete="off" spellcheck="false" placeholder="Paste testnet developer key">
+          </div>
+          <div class="action-block">
+            <span class="cost-est">Est. session auth: ~30–80 credits (measured; varies)</span>
+            <button id="btn-connect" data-testid="btn-connect" class="primary">Connect to T3N testnet</button>
+          </div>
+        </div>
+        <p id="auth-status" data-testid="auth-status" class="status" role="status"></p>
+        <p class="micro">KEY BOUNDARY · Password field · autocomplete off · cleared from input after connect · never in localStorage or sessionStorage.</p>
+      </section>
+
+      <section id="app" class="hidden">
+        <section class="sheet" id="identity-card">
+          <div class="sheet-head">
+            <div>
+              <span class="exhibit-tag">SESSION REGISTER</span>
+              <h2>Active exchange identity</h2>
+            </div>
+            <button id="btn-disconnect" data-testid="btn-disconnect">Disconnect</button>
+          </div>
+          <dl class="kv">
+            <dt>DID</dt><dd id="did" data-testid="did"></dd>
+            <dt>Network</dt><dd>T3N testnet (same-origin no-log proxy to cn-api.sg.testnet.t3n.terminal3.io)</dd>
+            <dt>Contract</dt><dd id="contract" data-testid="contract"></dd>
+            <dt>Contract version</dt><dd id="version" data-testid="version"></dd>
+            <dt>Balance</dt><dd id="balance" data-testid="balance"></dd>
+          </dl>
+          <p class="note">Role for this demo: the controlled DID <code>did:t3n:aa7078…dcebd1</code> is excluded from traction. The tenant DID is internal and also excluded.</p>
+        </section>
+
+        <section class="sheet" id="profile-card" data-exhibit="02">
+          <span id="profile-stamp" class="stamp hidden" data-testid="profile-stamp">SEALED</span>
+          <div class="sheet-head">
+            <div>
+              <span class="exhibit-tag">STEP 02</span>
+              <h2>Seal tester profile</h2>
+            </div>
+            <span class="sheet-index" aria-hidden="true">02</span>
+          </div>
+          <p class="note">Only non-sensitive matching tags go on-chain. Your contact is encrypted in this browser before <code>store</code>. The passphrase is never sent or stored.</p>
+          <div class="grid2">
+            <div>
+              <label for="demo-url">Demo URL (https://)</label>
+              <input id="demo-url" data-testid="demo-url" type="url" placeholder="https://demo.example/agent">
+            </div>
+            <div>
+              <label for="category">Agent category</label>
+              <select id="category" data-testid="category">
+                <option value="triage-agent">triage-agent</option>
+                <option value="support-agent">support-agent</option>
+                <option value="research-agent">research-agent</option>
+                <option value="ops-agent">ops-agent</option>
+                <option value="coding-agent">coding-agent</option>
+                <option value="other">other</option>
+              </select>
+            </div>
+            <div>
+              <label for="feedback-tags">Feedback I want to receive (multi-select)</label>
+              <select id="feedback-tags" data-testid="feedback-tags" multiple size="8">
+                <option>bug-reporting</option><option>prompt-injection</option><option>tool-use</option>
+                <option>hallucination</option><option>latency</option><option>cost</option>
+                <option>reliability</option><option>multi-agent</option><option>retrieval</option>
+                <option>guardrails</option><option>eval-design</option><option>ux-feedback</option>
+                <option>api-integration</option><option>docs-clarity</option><option>security-review</option>
+                <option>test-automation</option>
+              </select>
+            </div>
+            <div>
+              <label for="skill-tags">Skills I can test (multi-select)</label>
+              <select id="skill-tags" data-testid="skill-tags" multiple size="8">
+                <option>bug-reporting</option><option>prompt-injection</option><option>tool-use</option>
+                <option>hallucination</option><option>latency</option><option>cost</option>
+                <option>reliability</option><option>multi-agent</option><option>retrieval</option>
+                <option>guardrails</option><option>eval-design</option><option>ux-feedback</option>
+                <option>api-integration</option><option>docs-clarity</option><option>security-review</option>
+                <option>test-automation</option>
+              </select>
+            </div>
+            <div>
+              <label for="languages">Languages (multi-select)</label>
+              <select id="languages" data-testid="languages" multiple size="6">
+                <option>en</option><option>id</option><option>ms</option><option>zh</option><option>ja</option>
+                <option>ko</option><option>es</option><option>fr</option><option>de</option><option>pt</option>
+                <option>ar</option><option>hi</option>
+              </select>
+            </div>
+            <div>
+              <label for="timezone">Timezone bucket</label>
+              <select id="timezone" data-testid="timezone">
+                <option>UTC-8</option><option>UTC-5</option><option>UTC+0</option><option>UTC+1</option>
+                <option>UTC+3</option><option>UTC+7</option><option>UTC+8</option>
+              </select>
+              <label for="availability">Availability (multi-select)</label>
+              <select id="availability" data-testid="availability" multiple size="3">
+                <option>weekdays</option><option>weekends</option><option>evenings</option>
+              </select>
+            </div>
+            <div class="span2 contact-zone">
+              <div class="privacy-near">
+                <span class="meta-label">CONTACT BOUNDARY</span>
+                <p>Contact is encrypted client-side before any contract call. Owner <code>entryGet</code> can see ciphertext only. Your developer key stays only in this browser tab's memory.</p>
+              </div>
+              <label for="contact">Your contact (plaintext stays in this tab only; encrypted before sending)</label>
+              <textarea id="contact" data-testid="contact" rows="2" placeholder="Synthetic Tester &lt;you@example.invalid&gt;"></textarea>
+              <label for="passphrase">Local passphrase for own-contact envelope (min 8 chars; never sent)</label>
+              <input id="passphrase" data-testid="passphrase" type="password" autocomplete="new-password">
+            </div>
+          </div>
+          <div class="action-row">
+            <div class="action-block">
+              <span class="cost-est">Est. store profile: ~180–230 credits (measured avg 212.315)</span>
+              <button id="btn-store" data-testid="btn-store" class="primary">Encrypt and store profile</button>
+            </div>
+            <p id="delta-store" data-testid="delta-store" class="delta" role="status"></p>
+          </div>
+          <p id="profile-status" data-testid="profile-status" class="status" role="status"></p>
+        </section>
+
+        <section class="sheet" id="grant-card" data-exhibit="03">
+          <div class="sheet-head">
+            <div>
+              <span class="exhibit-tag">STEP 03</span>
+              <h2>Scoped agent grant — exactly <code>match_check</code>, 7 days</h2>
+            </div>
+            <span class="sheet-index" aria-hidden="true">03</span>
+          </div>
+          <p class="note">Existing agent <code id="agent-did"></code>. No org or agent is created. The grant covers only <code>match_check</code>, has no extra scopes or hosts, and expires after 7 days. Revoke any time at step 08.</p>
+          <div class="action-row">
+            <div class="action-block">
+              <span class="cost-est">Est. grant write: ~331 credits (measured)</span>
+              <button id="btn-grant" data-testid="btn-grant" class="primary">Grant agent match_check for 7 days</button>
+            </div>
+            <div class="action-block">
+              <span class="cost-est">Read grant status: 0 credits (read)</span>
+              <button id="btn-grant-status" data-testid="btn-grant-status">Refresh grant status</button>
+            </div>
+            <p id="delta-grant" data-testid="delta-grant" class="delta" role="status"></p>
+          </div>
+          <pre id="grant-status" data-testid="grant-status" class="mono"></pre>
+        </section>
+
+        <section class="sheet" id="directory-card" data-exhibit="04">
+          <div class="sheet-head">
+            <div>
+              <span class="exhibit-tag">STEP 04</span>
+              <h2>Testers and reciprocal match check</h2>
+            </div>
+            <span class="sheet-index" aria-hidden="true">04</span>
+          </div>
+          <p class="note">Matching uses only non-sensitive tags, language, timezone bucket, and availability. A non-match returns no profile, demo, or contact. A repeat check for the same candidate has a 300-second cooldown.</p>
+          <div class="action-row">
+            <div class="action-block">
+              <span class="cost-est">Load tester directory: 0 credits (read)</span>
+              <button id="btn-list" data-testid="btn-list" class="primary">Load tester directory</button>
+            </div>
+            <p id="delta-match" data-testid="delta-match" class="delta" role="status"></p>
+          </div>
+          <div id="tester-list" data-testid="tester-list"></div>
+          <div id="check-result" data-testid="check-result" class="result-panel" aria-live="polite"></div>
+        </section>
+
+        <section class="sheet" id="matches-card" data-exhibit="05">
+          <div class="sheet-head">
+            <div>
+              <span class="exhibit-tag">STEPS 05–07</span>
+              <h2>Matches, two-party consent, reveal, attestation</h2>
+            </div>
+            <span class="sheet-index" aria-hidden="true">05</span>
+          </div>
+          <p class="note">No contact is stored on-chain in plaintext. Both parties must consent before either can share or reveal. Reveal happens in the browser using the local private key. Completion attestation is idempotent and requires both parties.</p>
+          <div class="action-row">
+            <div class="action-block">
+              <span class="cost-est">Refresh matches: 0 credits (read)</span>
+              <button id="btn-matches" data-testid="btn-matches" class="primary">Refresh matches</button>
+            </div>
+            <div class="field grow">
+              <label for="my-contact">Contact to share (kept only in this tab's memory; filled from step 2)</label>
+              <input id="my-contact" data-testid="my-contact" type="text" placeholder="Synthetic Tester &lt;you@example.invalid&gt;">
+            </div>
+          </div>
+          <p class="micro">REVEAL BOUNDARY · Contact is encrypted client-side for the peer's public key. Owner entryGet can see ciphertext only.</p>
+          <div id="matches-list" data-testid="matches-list"></div>
+        </section>
+
+        <section class="sheet" id="revoke-card" data-exhibit="08">
+          <span id="revoke-stamp" class="stamp hidden" data-testid="revoke-stamp">REVOKED</span>
+          <div class="sheet-head">
+            <div>
+              <span class="exhibit-tag">STEP 08</span>
+              <h2>Revoke agent grant</h2>
+            </div>
+            <span class="sheet-index" aria-hidden="true">08</span>
+          </div>
+          <p class="note">Removes the agent grant for this contract only. Other contracts' grants are untouched. Revoke is metered and recorded in the cost ledger.</p>
+          <div class="action-row">
+            <div class="action-block">
+              <span class="cost-est">Est. revoke: ~90 credits (measured)</span>
+              <button id="btn-revoke" data-testid="btn-revoke" class="danger">Revoke agent grant</button>
+            </div>
+            <p id="delta-revoke" data-testid="delta-revoke" class="delta" role="status"></p>
+          </div>
+        </section>
+
+        <section class="sheet" id="privacy-card">
+          <div class="sheet-head">
+            <div>
+              <span class="exhibit-tag">BOUNDARY SCHEDULE</span>
+              <h2>Privacy boundaries</h2>
+            </div>
+          </div>
+          <ul class="boundary-list">
+            <li>Developer key: browser memory only; signs in browser WASM; never sent to app server, logged, stored, or used in analytics.</li>
+            <li>Contact plaintext and passphrase: browser only; contact is encrypted client-side before any contract call.</li>
+            <li>Contract stores: profile tags, demo URL, opaque <code>v1.</code> contact ciphertext, and P-256 public key; owner <code>entryGet</code> can see ciphertext only.</li>
+            <li>Matching: deterministic on non-sensitive tags only. Non-match returns no peer data.</li>
+            <li>Reveal: requires a mutual match, both explicit consents, and the recipient's local private key.</li>
+            <li>Agent grant: exactly one function <code>match_check</code>, 7-day window, revocable; all other functions are self-only.</li>
+          </ul>
+        </section>
+      </section>
+
+      <section class="sheet ledger-sheet" id="dashboard-card" aria-labelledby="dashboard-title">
+        <div class="sheet-head">
+          <div>
+            <span class="exhibit-tag">PUBLIC LEDGER</span>
+            <h2 id="dashboard-title">Traction ledger</h2>
+          </div>
+          <span class="ledger-contract">CONTRACT tester · 1345 · v0.2.0</span>
+        </div>
+        <p class="note">External counts are honestly <code>0</code> (no external users yet). Controlled DID evidence is shown separately and is excluded from traction. Costs are measured testnet credits, not money.</p>
+        <div id="dashboard" data-testid="dashboard">Loading dashboard…</div>
+      </section>
+    </main>
+
+    <footer class="colophon">
+      <span>RECIPROCAL TESTER EXCHANGE · TESTNET DEMO</span>
+      <span>NO EXTERNAL TESTERS CLAIMED · CONTROLLED DID EXCLUDED</span>
+      <span>KEYS STAY IN BROWSER · SERVER NEEDS NO SECRETS</span>
+    </footer>
+    <p id="global-status" data-testid="global-status" class="status global-status" role="status"></p>
+  </div>
+  <script type="module" src="/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "stamp": "2026-12-21T14:33:00Z",
+  "provider": "Cloudflare quick tunnel (free public HTTPS, no account/token)",
+  "url": "https://upper-bronze-cedar-wilderness.trycloudflare.com",
+  "local_server": "http://127.0.0.1:8787 (node server.mjs, no-log static + /t3n reverse proxy)",
+  "upstream": "https://cn-api.sg.testnet.t3n.terminal3.io",
+  "checks": {
+    "landing_http": 200,
+    "healthz_http": 200,
+    "dashboard_http": 200,
+    "t3n_status_proxy_http": 200,
+    "dotenv_http": 404,
+    "contract_source_http": 404,
+    "live_browser_connect_and_dashboard": "evidence/live-ui-check.json"
+  },
+  "note": "Quick-tunnel hostname is ephemeral and stays live while the cloudflared and local server processes keep running. No secrets are stored in the tunnel or server; keys stay in the browser."
+}

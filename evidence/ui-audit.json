@@ -1,0 +1,177 @@
+{
+  "stamp_start": "2026-12-21T14:48:17.496Z",
+  "base_url": "http://127.0.0.1:8787",
+  "viewports": {
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844
+    }
+  },
+  "screenshots": [
+    "evidence/screenshots/landing-desktop.png",
+    "evidence/screenshots/landing-mobile.png",
+    "evidence/screenshots/profile-desktop.png",
+    "evidence/screenshots/profile-mobile.png",
+    "evidence/screenshots/dashboard-desktop.png",
+    "evidence/screenshots/dashboard-mobile.png",
+    "evidence/screenshots/match-desktop.png",
+    "evidence/screenshots/match-mobile.png"
+  ],
+  "measurements": {
+    "landing_desktop": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflowPx": 0,
+      "buttons": {
+        "count": 1,
+        "minHeight": 44,
+        "below44": 0
+      },
+      "visible_stamps": []
+    },
+    "landing_mobile": {
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflowPx": 0,
+      "buttons": {
+        "count": 1,
+        "minHeight": 44,
+        "below44": 0
+      },
+      "visible_stamps": []
+    },
+    "profile_desktop": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflowPx": 0,
+      "buttons": {
+        "count": 12,
+        "minHeight": 44,
+        "below44": 0
+      },
+      "visible_stamps": [
+        "ATTESTED"
+      ]
+    },
+    "profile_mobile": {
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflowPx": 0,
+      "buttons": {
+        "count": 12,
+        "minHeight": 44,
+        "below44": 0
+      },
+      "visible_stamps": [
+        "ATTESTED"
+      ]
+    },
+    "dashboard_desktop": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflowPx": 0,
+      "buttons": {
+        "count": 12,
+        "minHeight": 44,
+        "below44": 0
+      },
+      "visible_stamps": [
+        "ATTESTED"
+      ]
+    },
+    "dashboard_mobile": {
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflowPx": 0,
+      "buttons": {
+        "count": 12,
+        "minHeight": 44,
+        "below44": 0
+      },
+      "visible_stamps": [
+        "ATTESTED"
+      ]
+    },
+    "match_desktop": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflowPx": 0,
+      "buttons": {
+        "count": 12,
+        "minHeight": 44,
+        "below44": 0
+      },
+      "visible_stamps": [
+        "ATTESTED"
+      ]
+    },
+    "match_mobile": {
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflowPx": 0,
+      "buttons": {
+        "count": 12,
+        "minHeight": 44,
+        "below44": 0
+      },
+      "visible_stamps": [
+        "ATTESTED"
+      ]
+    }
+  },
+  "console_errors": [],
+  "checks": {
+    "landing_design": {
+      "tester_files": 2,
+      "redaction_bars": 4,
+      "reciprocal_arrow_svg": true,
+      "seal_present": true,
+      "seal_within_visual": true,
+      "dossier_labels": [
+        "CASE",
+        "STATUS",
+        "NETWORK",
+        "CONTRACT",
+        "EXTERNAL TESTERS"
+      ],
+      "hero_headline": "Find the builder who will test your demo. You test theirs."
+    },
+    "focus_visible": {
+      "ok": true,
+      "tag": "A",
+      "outline": "2px solid rgb(255, 90, 54)"
+    },
+    "key_input_cleared": true,
+    "match_stamps": [
+      "ATTESTED"
+    ],
+    "match_design": {
+      "tester_files": 2,
+      "redaction_bars": 4,
+      "reciprocal_arrow_svg": true,
+      "seal_present": true,
+      "seal_within_visual": true,
+      "dossier_labels": [
+        "CASE",
+        "STATUS",
+        "NETWORK",
+        "CONTRACT",
+        "EXTERNAL TESTERS"
+      ],
+      "hero_headline": "Find the builder who will test your demo. You test theirs."
+    },
+    "stamps_only_real_and_allowed": true,
+    "landing_no_stamps": true,
+    "zero_overflow": true,
+    "buttons_min_44": true,
+    "no_console_errors": true,
+    "hero_two_files_and_redaction": true,
+    "dossier_required_labels": true,
+    "all_ok": true
+  },
+  "stamp_end": "2026-12-21T14:48:21.607Z"
+}

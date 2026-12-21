@@ -1,0 +1,151 @@
+{
+  "stamp_start": "2026-12-21T14:47:32.748Z",
+  "checks": {
+    "render.yaml.free_plan": {
+      "ok": true,
+      "detail": ""
+    },
+    "render.yaml.node_runtime": {
+      "ok": true,
+      "detail": ""
+    },
+    "render.yaml.build_command": {
+      "ok": true,
+      "detail": ""
+    },
+    "render.yaml.start_command": {
+      "ok": true,
+      "detail": ""
+    },
+    "render.yaml.health_check": {
+      "ok": true,
+      "detail": ""
+    },
+    "render.yaml.node_version_pinned": {
+      "ok": true,
+      "detail": ""
+    },
+    "render.yaml.no_secret_env_names": {
+      "ok": true,
+      "detail": "NODE_VERSION,HOST"
+    },
+    "node_version.file": {
+      "ok": true,
+      "detail": ""
+    },
+    "server.env_only_port_host": {
+      "ok": true,
+      "detail": "[\"HOST\",\"PORT\"]"
+    },
+    "server.no_secret_env": {
+      "ok": true,
+      "detail": ""
+    },
+    "server.host_default_rule": {
+      "ok": true,
+      "detail": ""
+    },
+    "server.port_env": {
+      "ok": true,
+      "detail": ""
+    },
+    "package.build_web_script": {
+      "ok": true,
+      "detail": ""
+    },
+    "server.hosted_default_bind_0_0_0_0": {
+      "ok": true,
+      "detail": "LISTEN 0      511          0.0.0.0:18799      0.0.0.0:*"
+    },
+    "server.healthz_200_ok": {
+      "ok": true,
+      "detail": "status=200 body=ok"
+    },
+    "server.healthz_no_secret": {
+      "ok": true,
+      "detail": ""
+    },
+    "server.dotenv_not_served": {
+      "ok": true,
+      "detail": "status=404"
+    },
+    "dashboard.static_honest_before_restart": {
+      "ok": true,
+      "detail": "{\"external_verified_matches\":0,\"external_completed_attestations\":0,\"external_active_agent_grants\":0,\"external_registered_testers\":0,\"controlled_did\":\"did:t3n:aa707872b96791270e4fbf24aa7f7445a9dcebd1\",\"controlled_excluded\":true,\"contract_id\":1345,\"contract_version\":\"0.2.0\"}"
+    },
+    "dashboard.restart_stable_honest": {
+      "ok": true,
+      "detail": "{\"external_verified_matches\":0,\"external_completed_attestations\":0,\"external_active_agent_grants\":0,\"external_registered_testers\":0,\"controlled_did\":\"did:t3n:aa707872b96791270e4fbf24aa7f7445a9dcebd1\",\"controlled_excluded\":true,\"contract_id\":1345,\"contract_version\":\"0.2.0\"}"
+    },
+    "server.local_default_bind_127_0_0_1": {
+      "ok": true,
+      "detail": "LISTEN 0      511        127.0.0.1:8787       0.0.0.0:*"
+    },
+    "server.local_healthz_200": {
+      "ok": true,
+      "detail": "status=200"
+    },
+    "dashboard.local_honest": {
+      "ok": true,
+      "detail": ""
+    }
+  },
+  "config": {
+    "node_version": "22.7.5",
+    "server_env_names": [
+      "HOST",
+      "PORT"
+    ],
+    "render_env_keys": [
+      "NODE_VERSION",
+      "HOST"
+    ]
+  },
+  "server": {
+    "hosted_port_18799_listen": "LISTEN 0      511          0.0.0.0:18799      0.0.0.0:*",
+    "hosted_default_host_0_0_0_0": true,
+    "healthz_status": 200,
+    "healthz_body": "ok",
+    "healthz_no_secret": true,
+    "dotenv_http": 404,
+    "dashboard_shape": {
+      "external_verified_matches": 0,
+      "external_completed_attestations": 0,
+      "external_active_agent_grants": 0,
+      "external_registered_testers": 0,
+      "controlled_did": "did:t3n:aa707872b96791270e4fbf24aa7f7445a9dcebd1",
+      "controlled_excluded": true,
+      "contract_id": 1345,
+      "contract_version": "0.2.0"
+    },
+    "local_8787_listen": "LISTEN 0      511        127.0.0.1:8787       0.0.0.0:*",
+    "local_default_host_127_0_0_1": true
+  },
+  "dashboard_restart": {
+    "before": {
+      "external_verified_matches": 0,
+      "external_completed_attestations": 0,
+      "external_active_agent_grants": 0,
+      "external_registered_testers": 0,
+      "controlled_did": "did:t3n:aa707872b96791270e4fbf24aa7f7445a9dcebd1",
+      "controlled_excluded": true,
+      "contract_id": 1345,
+      "contract_version": "0.2.0"
+    },
+    "after": {
+      "external_verified_matches": 0,
+      "external_completed_attestations": 0,
+      "external_active_agent_grants": 0,
+      "external_registered_testers": 0,
+      "controlled_did": "did:t3n:aa707872b96791270e4fbf24aa7f7445a9dcebd1",
+      "controlled_excluded": true,
+      "contract_id": 1345,
+      "contract_version": "0.2.0"
+    },
+    "identical_after_restart": true,
+    "healthz_after_restart": 200
+  },
+  "secret_values_printed": false,
+  "stamp_end": "2026-12-21T14:47:33.289Z",
+  "ok": true
+}

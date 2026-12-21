@@ -1,0 +1,18 @@
+{
+  "note": "Supplementary measured probes from the same testnet session, recorded from balance snapshots. Values in credits (1 credit = 1,000,000 base units).",
+  "browser_auth_probe": {
+    "identity": "controlled DID",
+    "before_base": 19449189250,
+    "after_base": 19419105050,
+    "delta_credits": 30.0842,
+    "note": "Browser SDK handshake + authenticate through same-origin proxy before v0.2 e2e; used as the low auth assumption in the 25-DID projection."
+  },
+  "owner_entryGet_absent_key_probe": {
+    "identity": "tenant DID",
+    "before_base": 14171662928,
+    "after_base": 14141585957,
+    "delta_credits": 30.076971,
+    "result": "key absent (null)",
+    "note": "Tenant maps.entryGet on tester_v1 before v0.2 profiles existed; shows owner entryGet is metered and readable."
+  }
+}

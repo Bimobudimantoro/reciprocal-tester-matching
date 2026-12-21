@@ -1,0 +1,38 @@
+{
+  "full_name": "Spike Tester Two",
+  "date_of_birth": "1994-02-17",
+  "nationality": "GB",
+  "residential_address": {
+    "line1": "9 Synthetic Row",
+    "city": "Leeds",
+    "postcode": "LS1 1AA",
+    "country": "GB"
+  },
+  "email": "spike.tester2@example.invalid",
+  "phone": "+44 7700 900999",
+  "national_id": {
+    "type": "passport",
+    "number": "999999999",
+    "issuing_country": "GB",
+    "expires_on": "2032-01-01"
+  },
+  "kyc": {
+    "status": "verified",
+    "verified_on": "2026-12-01"
+  },
+  "account": {
+    "iban": "GB00SPIK00000000000000",
+    "sort_code": "00-00-00",
+    "account_number": "00000000",
+    "type": "current",
+    "currency": "GBP",
+    "opened_on": "2020-01-01",
+    "balance_cents": 0
+  },
+  "employment": {
+    "status": "employed",
+    "employer": "Synthetic Labs",
+    "monthly_net_income_cents": 0
+  },
+  "tax_residency": "GB"
+}

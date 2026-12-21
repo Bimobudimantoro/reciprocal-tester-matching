@@ -1,0 +1,218 @@
+{
+  "stamp": "2026-12-21T14:48:48.737Z",
+  "ok": true,
+  "passed": 37,
+  "total": 37,
+  "checks": [
+    {
+      "name": "e2e.all_required_assertions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "e2e.reciprocal_match",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "e2e.non_match_no_peer_data",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "e2e.peer_public_key_in_match_check",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "e2e.peer_public_key_in_my_matches",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "e2e.cooldown_enforced",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "e2e.grant_exactly_match_check_7d",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "e2e.agent_store_denied",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "e2e.revoke_denies_agent",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "e2e.reveal_blocked_before_consent",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "e2e.share_requires_mutual_consent",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "e2e.attest_requires_two_parties_and_idempotent",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "e2e.duplicate_attest_idempotent",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "e2e.a_sees_completed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "e2e.owner_entryGet_ciphertext_only",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "e2e.reveal_a_synthetic_contact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "e2e.reveal_b_synthetic_contact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "owner.profile_no_plaintext",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "owner.share_b_to_a_no_plaintext",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "owner.share_a_to_b_no_plaintext",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "owner.reads_metered",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "neg.agent_no_grant_403",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "neg.agent_store_403",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "neg.agent_after_revoke_403",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "neg.agent_with_grant_insufficient_credit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "neg.unique_labels",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "deploy.contract_id_1345",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "deploy.balance_snapshots",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "deploy.no_new_org_agent",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "dashboard.external_zeros_numeric",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "dashboard.controlled_separate_excluded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "dashboard.controlled_counts",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "dashboard.ui_checks",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "live.ui_checks",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "cost.projection_positive",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "cost.owner_reads_measured",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "secret_scan.ok",
+      "ok": true,
+      "detail": "{\"leaks\":[],\"env_files\":{\".env\":{\"mode\":\"600\",\"tracked\":false},\".env.spike\":{\"mode\":\"600\",\"tracked\":false}},\"ignored\":{\".env\":true,\".env.spike\":true}}"
+    }
+  ],
+  "secret_scan": {
+    "stamp": "2026-12-21T14:48:48.737Z",
+    "scanned_text_files": 75,
+    "secrets_checked": [
+      "T3N_API_KEY",
+      "T3N_API_KEY_SPIKE",
+      "AGENT_API_KEY"
+    ],
+    "leaks": [],
+    "env_files": {
+      ".env": {
+        "mode": "600",
+        "tracked": false
+      },
+      ".env.spike": {
+        "mode": "600",
+        "tracked": false
+      }
+    },
+    "env_ignored": {
+      ".env": true,
+      ".env.spike": true
+    },
+    "ok": true
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "stamp": "2026-12-21T14:32:33.961Z",
+  "base_url": "https://upper-bronze-cedar-wilderness.trycloudflare.com",
+  "checks": {
+    "testnet_warning_visible": true,
+    "landing_has_no_secret_input_autocomplete": true,
+    "connected": true,
+    "key_input_cleared": true,
+    "origin_only_requests": true,
+    "request_paths": [
+      "/",
+      "/chunk-3RG5ZIWI.js",
+      "/dashboard.json",
+      "/main.js",
+      "/session-23QSWCKL.js",
+      "/session.core.wasm",
+      "/style.css",
+      "/t3n/api/contracts/current",
+      "/t3n/api/rpc",
+      "/t3n/api/trust-manifest",
+      "/t3n/status"
+    ],
+    "storage_contains_key": false,
+    "dashboard_numbers": [
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "dashboard_external_zeros": true,
+    "controlled_separate_excluded": true,
+    "privacy_text_visible": true,
+    "all_ok": true
+  }
+}

@@ -1,0 +1,354 @@
+{
+  "measured": {
+    "store_profile": [
+      {
+        "label": "initial:store_profile_a",
+        "actor": "controlled",
+        "credits": 210.213128,
+        "ok": true
+      },
+      {
+        "label": "initial:store_profile_b_nonmatch",
+        "actor": "tenant",
+        "credits": 210.322624,
+        "ok": true
+      },
+      {
+        "label": "initial:store_profile_b_match",
+        "actor": "tenant",
+        "credits": 180.160332,
+        "ok": true
+      },
+      {
+        "label": "final:restore_profile_a_new_browser_key",
+        "actor": "controlled",
+        "credits": 230.383407,
+        "ok": true
+      },
+      {
+        "label": "final:restore_profile_b_new_browser_key",
+        "actor": "tenant",
+        "credits": 230.495723,
+        "ok": true
+      }
+    ],
+    "match_check_nonmatch": [
+      {
+        "label": "initial:match_check_nonmatch",
+        "actor": "controlled",
+        "credits": 250.205354,
+        "ok": true
+      }
+    ],
+    "match_check_reciprocal_match": [
+      {
+        "label": "initial:match_check_reciprocal_match",
+        "actor": "tenant",
+        "credits": 340.29296,
+        "ok": true
+      }
+    ],
+    "list_testers": [
+      {
+        "label": "initial:list_testers_a",
+        "actor": "controlled",
+        "credits": 0,
+        "ok": true
+      },
+      {
+        "label": "initial:list_testers_b",
+        "actor": "tenant",
+        "credits": 0,
+        "ok": true
+      }
+    ],
+    "my_matches": [
+      {
+        "label": "flow:refresh_matches_controlled",
+        "actor": "controlled",
+        "credits": 0,
+        "ok": true
+      },
+      {
+        "label": "flow:refresh_matches_tenant",
+        "actor": "tenant",
+        "credits": 0,
+        "ok": true
+      },
+      {
+        "label": "flow:refresh_matches_tenant",
+        "actor": "tenant",
+        "credits": 0,
+        "ok": true
+      },
+      {
+        "label": "flow:refresh_matches_tenant",
+        "actor": "tenant",
+        "credits": 0,
+        "ok": true
+      },
+      {
+        "label": "final:refresh_matches_controlled",
+        "actor": "controlled",
+        "credits": 0,
+        "ok": true
+      },
+      {
+        "label": "final:refresh_matches_tenant",
+        "actor": "tenant",
+        "credits": 0,
+        "ok": true
+      },
+      {
+        "label": "final:refresh_matches_tenant",
+        "actor": "tenant",
+        "credits": 0,
+        "ok": true
+      },
+      {
+        "label": "final:refresh_matches_controlled",
+        "actor": "controlled",
+        "credits": 0,
+        "ok": true
+      }
+    ],
+    "agent_grant": [
+      {
+        "label": "flow:grant_agent_match_check_7d",
+        "actor": "tenant",
+        "credits": 331.222755,
+        "ok": true
+      }
+    ],
+    "agent_revoke": [
+      {
+        "label": "flow:revoke_agent_grant",
+        "actor": "tenant",
+        "credits": 90.287146,
+        "ok": true
+      }
+    ],
+    "consent": [
+      {
+        "label": "flow:consent_a_one_sided",
+        "actor": "controlled",
+        "credits": 190.208708,
+        "ok": true
+      },
+      {
+        "label": "flow:consent_b_second",
+        "actor": "tenant",
+        "credits": 270.363957,
+        "ok": true
+      }
+    ],
+    "share_contact_success": [
+      {
+        "label": "flow:share_b_encrypted_contact_for_a",
+        "actor": "tenant",
+        "credits": 330.393828,
+        "ok": true
+      },
+      {
+        "label": "final:share_b_encrypted_contact_for_a",
+        "actor": "tenant",
+        "credits": 330.393763,
+        "ok": true
+      },
+      {
+        "label": "final:share_a_encrypted_contact_for_b",
+        "actor": "controlled",
+        "credits": 250.241863,
+        "ok": true
+      }
+    ],
+    "share_contact_before_mutual_consent_rejected": [
+      {
+        "label": "flow:share_b_before_mutual_consent_negative",
+        "actor": "tenant",
+        "credits": 0,
+        "ok": false
+      }
+    ],
+    "get_share_before_consent_unavailable": [
+      {
+        "label": "flow:reveal_before_consent_negative",
+        "actor": "controlled",
+        "credits": 230.41513,
+        "ok": true
+      }
+    ],
+    "get_share_available_reveal": [
+      {
+        "label": "final:reveal_a_peer_contact_b",
+        "actor": "controlled",
+        "credits": 220.35545,
+        "ok": true
+      },
+      {
+        "label": "final:reveal_b_peer_contact_a",
+        "actor": "tenant",
+        "credits": 220.359496,
+        "ok": true
+      }
+    ],
+    "attest": [
+      {
+        "label": "flow:attest_a_one_sided",
+        "actor": "controlled",
+        "credits": 200.213049,
+        "ok": true
+      },
+      {
+        "label": "flow:attest_a_duplicate_idempotent",
+        "actor": "controlled",
+        "credits": 200.21504,
+        "ok": true
+      },
+      {
+        "label": "final:attest_b_completes",
+        "actor": "tenant",
+        "credits": 200.218167,
+        "ok": true
+      },
+      {
+        "label": "final:attest_b_duplicate_after_completion",
+        "actor": "tenant",
+        "credits": 200.219879,
+        "ok": true
+      }
+    ],
+    "cooldown_negative": [
+      {
+        "label": "initial:match_check_cooldown_negative",
+        "actor": "controlled",
+        "credits": 0,
+        "ok": false
+      }
+    ]
+  },
+  "summary": {
+    "store_profile": {
+      "n": 5,
+      "avg_credits": 212.315043,
+      "min_credits": 180.160332,
+      "max_credits": 230.495723
+    },
+    "match_check_nonmatch": {
+      "n": 1,
+      "credits": 250.205354
+    },
+    "match_check_reciprocal_match": {
+      "n": 1,
+      "credits": 340.29296
+    },
+    "list_testers": {
+      "n": 2,
+      "credits": 0
+    },
+    "my_matches": {
+      "n": 8,
+      "credits": 0
+    },
+    "agent_grant_7d": {
+      "n": 1,
+      "credits": 331.222755
+    },
+    "agent_revoke": {
+      "n": 1,
+      "credits": 90.287146
+    },
+    "consent": {
+      "n": 2,
+      "avg_credits": 230.286332,
+      "min_credits": 190.208708,
+      "max_credits": 270.363957
+    },
+    "share_contact_success": {
+      "n": 3,
+      "avg_credits": 303.676485
+    },
+    "share_contact_rejected_before_consent": {
+      "n": 1,
+      "credits": 0
+    },
+    "get_share_unavailable": {
+      "n": 1,
+      "credits": 230.41513
+    },
+    "get_share_available_reveal": {
+      "n": 2,
+      "avg_credits": 220.357473
+    },
+    "attest": {
+      "n": 4,
+      "avg_credits": 200.216534
+    },
+    "cooldown_rejected": {
+      "n": 1,
+      "credits": 0
+    },
+    "owner_entryGet_each": {
+      "n": 3,
+      "avg_credits": 30.090365,
+      "total_3_reads_credits": 90.271094
+    },
+    "node_session_auth_owner_read": {
+      "n": 1,
+      "credits": 80.151571
+    },
+    "deploy_v0_2_register": {
+      "n": 1,
+      "credits": 1350.116491
+    },
+    "deploy_v0_2_map_acl_update": {
+      "n": 1,
+      "credits": 70.09796
+    },
+    "deploy_v0_1_register": {
+      "n": 1,
+      "credits": 1390.143951
+    },
+    "deploy_v0_1_map_create": {
+      "n": 1,
+      "credits": 160.135717
+    },
+    "deploy_v0_2_total": {
+      "credits": 1420.214451
+    },
+    "deploy_all_measured_total": {
+      "credits": 2970.494119
+    },
+    "e2e_browser_total": {
+      "credits": 7082.244663
+    },
+    "e2e_owner_read_total": {
+      "credits": 170.422665
+    }
+  },
+  "projection": {
+    "assumptions": {
+      "dids": 25,
+      "model": "25 tester DIDs. Each: 1 session auth, 1 store, 2 paid match_checks (1 non-match + 1 match) + 1 free cooldown rejection. 10 disjoint successful pairs among the 25 DIDs; each pair both sides consent, share, reveal, and attest. Owner reads excluded from per-tester cost.",
+      "auth_low_credits": 30.0842,
+      "auth_high_credits": 80.151571,
+      "successful_pairs": 10,
+      "optional_agent_grant_revoke_per_tester_credits": 421.509901,
+      "excluded": "One-time deploy costs (measured separately), owner entryGet reads, duplicate attestations, failed/rejected calls, and any agent top-up (forbidden; agent had insufficient_credit)."
+    },
+    "per_tester_low_credits": 800.742846,
+    "per_tester_high_credits": 901.145608,
+    "testers_total_low_credits": 20018.57115,
+    "testers_total_high_credits": 22528.6402,
+    "per_pair_low_credits": 1828.91143,
+    "per_pair_high_credits": 1989.235588,
+    "pairs_total_low_credits": 18289.1143,
+    "pairs_total_high_credits": 19892.35588,
+    "total_no_agent_grants_low_credits": 38307.68545,
+    "total_no_agent_grants_high_credits": 42420.99608,
+    "optional_all_25_grant_revoke_credits": 10537.747525,
+    "total_with_25_grant_revoke_low_credits": 48845.432975,
+    "total_with_25_grant_revoke_high_credits": 52958.743605,
+    "add_one_time_deploy_measured_credits": 2970.494119
+  }
+}

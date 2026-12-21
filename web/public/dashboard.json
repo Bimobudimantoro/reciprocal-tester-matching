@@ -1,0 +1,167 @@
+{
+  "generated_at": "2026-12-21T14:29:41.024Z",
+  "network": "testnet",
+  "contract": "z:761ddd841b74b45e4d44cb31bf470e813b604f77:tester",
+  "contract_version": "0.2.0",
+  "contract_id": 1345,
+  "map": "tester_v1",
+  "traction": {
+    "external_verified_matches": 0,
+    "external_completed_attestations": 0,
+    "external_active_agent_grants": 0,
+    "external_registered_testers": 0,
+    "note": "External counts are honestly 0. No external users have been onboarded, contacted, or counted. Controlled DID evidence is shown separately and excluded from traction."
+  },
+  "internal_controlled": {
+    "did": "did:t3n:aa707872b96791270e4fbf24aa7f7445a9dcebd1",
+    "excluded_from_traction": true,
+    "role": "controlled DID used only for testnet e2e",
+    "verified_matches": 1,
+    "completed_attestations": 1,
+    "active_agent_grants": 0,
+    "note": "Controlled evidence is separate from traction and is never counted as external traction."
+  },
+  "internal_tenant": {
+    "did": "did:t3n:761ddd841b74b45e4d44cb31bf470e813b604f77",
+    "excluded_from_traction": true,
+    "role": "internal operator/tenant DID used for e2e"
+  },
+  "measurement_notes": [
+    "External traction counts are numeric 0 and operator-observed; there is no external user activity to count.",
+    "The contract cannot trustlessly distinguish external vs controlled/tenant DIDs; separation is enforced by identity policy and evidence.",
+    "Contract state does not expose a trustless global grant count; grant status is read per member via getMemberDelegation and recorded in evidence. Active grants shown for controlled/tenant are 0 after revoke.",
+    "Testnet credits are not money. Costs vary per call; use ranges in evidence/cost-projection.json."
+  ],
+  "cost_credits": {
+    "measured_summary": {
+      "store_profile": {
+        "n": 5,
+        "avg_credits": 212.315043,
+        "min_credits": 180.160332,
+        "max_credits": 230.495723
+      },
+      "match_check_nonmatch": {
+        "n": 1,
+        "credits": 250.205354
+      },
+      "match_check_reciprocal_match": {
+        "n": 1,
+        "credits": 340.29296
+      },
+      "list_testers": {
+        "n": 2,
+        "credits": 0
+      },
+      "my_matches": {
+        "n": 8,
+        "credits": 0
+      },
+      "agent_grant_7d": {
+        "n": 1,
+        "credits": 331.222755
+      },
+      "agent_revoke": {
+        "n": 1,
+        "credits": 90.287146
+      },
+      "consent": {
+        "n": 2,
+        "avg_credits": 230.286332,
+        "min_credits": 190.208708,
+        "max_credits": 270.363957
+      },
+      "share_contact_success": {
+        "n": 3,
+        "avg_credits": 303.676485
+      },
+      "share_contact_rejected_before_consent": {
+        "n": 1,
+        "credits": 0
+      },
+      "get_share_unavailable": {
+        "n": 1,
+        "credits": 230.41513
+      },
+      "get_share_available_reveal": {
+        "n": 2,
+        "avg_credits": 220.357473
+      },
+      "attest": {
+        "n": 4,
+        "avg_credits": 200.216534
+      },
+      "cooldown_rejected": {
+        "n": 1,
+        "credits": 0
+      },
+      "owner_entryGet_each": {
+        "n": 3,
+        "avg_credits": 30.090365,
+        "total_3_reads_credits": 90.271094
+      },
+      "node_session_auth_owner_read": {
+        "n": 1,
+        "credits": 80.151571
+      },
+      "deploy_v0_2_register": {
+        "n": 1,
+        "credits": 1350.116491
+      },
+      "deploy_v0_2_map_acl_update": {
+        "n": 1,
+        "credits": 70.09796
+      },
+      "deploy_v0_1_register": {
+        "n": 1,
+        "credits": 1390.143951
+      },
+      "deploy_v0_1_map_create": {
+        "n": 1,
+        "credits": 160.135717
+      },
+      "deploy_v0_2_total": {
+        "credits": 1420.214451
+      },
+      "deploy_all_measured_total": {
+        "credits": 2970.494119
+      },
+      "e2e_browser_total": {
+        "credits": 7082.244663
+      },
+      "e2e_owner_read_total": {
+        "credits": 170.422665
+      }
+    },
+    "projection_25_did": {
+      "assumptions": {
+        "dids": 25,
+        "model": "25 tester DIDs. Each: 1 session auth, 1 store, 2 paid match_checks (1 non-match + 1 match) + 1 free cooldown rejection. 10 disjoint successful pairs among the 25 DIDs; each pair both sides consent, share, reveal, and attest. Owner reads excluded from per-tester cost.",
+        "auth_low_credits": 30.0842,
+        "auth_high_credits": 80.151571,
+        "successful_pairs": 10,
+        "optional_agent_grant_revoke_per_tester_credits": 421.509901,
+        "excluded": "One-time deploy costs (measured separately), owner entryGet reads, duplicate attestations, failed/rejected calls, and any agent top-up (forbidden; agent had insufficient_credit)."
+      },
+      "per_tester_low_credits": 800.742846,
+      "per_tester_high_credits": 901.145608,
+      "testers_total_low_credits": 20018.57115,
+      "testers_total_high_credits": 22528.6402,
+      "per_pair_low_credits": 1828.91143,
+      "per_pair_high_credits": 1989.235588,
+      "pairs_total_low_credits": 18289.1143,
+      "pairs_total_high_credits": 19892.35588,
+      "total_no_agent_grants_low_credits": 38307.68545,
+      "total_no_agent_grants_high_credits": 42420.99608,
+      "optional_all_25_grant_revoke_credits": 10537.747525,
+      "total_with_25_grant_revoke_low_credits": 48845.432975,
+      "total_with_25_grant_revoke_high_credits": 52958.743605,
+      "add_one_time_deploy_measured_credits": 2970.494119
+    }
+  },
+  "evidence": {
+    "deploy_v0_2": "evidence/deploy-v0.2.json",
+    "deploy_v0_1": "evidence/deploy-contract.json",
+    "e2e": "evidence/ui-e2e-final.json",
+    "cost_projection": "evidence/cost-projection.json"
+  }
+}
