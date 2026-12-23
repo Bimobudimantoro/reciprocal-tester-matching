@@ -4,10 +4,10 @@ Agent builders swap real testing with peers without exposing contact details or 
 
 ## Live demo (testnet)
 
-- URL: `https://upper-bronze-cedar-wilderness.trycloudflare.com`
-- Provider: free Cloudflare quick tunnel to local `http://127.0.0.1:8787` (`node server.mjs`).
-- The quick-tunnel hostname is ephemeral and stays live while the local server and `cloudflared` process keep running.
-- Render-ready config is in `render.yaml`, `.node-version`, and `RENDER.md`. No Render service has been created yet; Bimo creates the repo/service after Jono gates the zip. Server needs no secret env vars. Both `render.yaml` and `.node-version` pin Node `24.24.0`; `autoDeploy` is `true`; build is `npm ci && npm run build:web`, start is `node server.mjs`, health check is `/healthz`.
+- URL: https://reciprocal-tester-matching.onrender.com/
+- Provider: Render Free web service. First click can take about a minute while the free instance wakes.
+- Video demo: https://www.youtube.com/watch?v=b64U3DqieO0
+- Render-ready config is in `render.yaml`, `.node-version`, and `RENDER.md`. The Render service is live and auto-deploys from this repo. Server needs no secret env vars. Both `render.yaml` and `.node-version` pin Node `24.24.0`; `autoDeploy` is `true`; build is `npm ci && npm run build:web`, start is `node server.mjs`, health check is `/healthz`.
 - Testnet warning is shown at the top of the page. No real users are claimed. External traction counts are numeric `0` until real evidence events are recorded. The controlled DID `did:t3n:aa707872b96791270e4fbf24aa7f7445a9dcebd1` is excluded from traction.
 
 ## Architecture
